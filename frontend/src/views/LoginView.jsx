@@ -135,11 +135,8 @@ export default function LoginView() {
                   <LocalHospitalIcon fontSize="medium" />
                 </Box>
                 <Box>
-                  <Typography variant="h5" sx={{ fontWeight: 800, color: 'white', letterSpacing: '-0.02em' }}>
-                    Health<span style={{ color: '#00B4D8' }}>Ray</span> AI
-                  </Typography>
-                  <Typography variant="caption" sx={{ color: '#CAF0F8', fontWeight: 600 }}>
-                    Hospital Management & Care Assistant
+                  <Typography variant="h4" sx={{ fontWeight: 800, color: 'white', letterSpacing: '-0.02em' }}>
+                    Care<span style={{ color: '#00B4D8' }}>Orbit</span>
                   </Typography>
                 </Box>
               </Box>
@@ -266,8 +263,11 @@ export default function LoginView() {
                     borderRadius: 2.5,
                     background: 'linear-gradient(135deg, #023E8A 0%, #0077B6 100%)',
                     boxShadow: '0 4px 15px rgba(0, 119, 182, 0.3)',
+                    transition: 'all 0.2s ease-in-out',
                     '&:hover': {
-                      background: 'linear-gradient(135deg, #03045E 0%, #023E8A 100%)',
+                      background: 'linear-gradient(135deg, #0077B6 0%, #0096C7 100%)',
+                      boxShadow: '0 6px 20px rgba(0, 119, 182, 0.4)',
+                      transform: 'translateY(-1px)',
                     },
                   }}
                 >

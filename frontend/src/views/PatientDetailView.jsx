@@ -100,10 +100,14 @@ export default function PatientDetailView() {
           sx={{
             borderRadius: 2.5,
             fontWeight: 700,
+            textTransform: 'none',
             background: 'linear-gradient(135deg, #023E8A 0%, #0077B6 100%)',
             boxShadow: '0 4px 12px rgba(0, 119, 182, 0.25)',
+            transition: 'all 0.2s ease-in-out',
             '&:hover': {
-              background: 'linear-gradient(135deg, #03045E 0%, #023E8A 100%)',
+              background: 'linear-gradient(135deg, #0077B6 0%, #0096C7 100%)',
+              boxShadow: '0 6px 18px rgba(0, 119, 182, 0.35)',
+              transform: 'translateY(-1px)',
             },
           }}
         >
