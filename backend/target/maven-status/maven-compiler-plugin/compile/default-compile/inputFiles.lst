@@ -20,6 +20,8 @@ c:\Users\Administrator\Documents\AI - HMS\ai-hospital-readmission-risk-care-coor
 c:\Users\Administrator\Documents\AI - HMS\ai-hospital-readmission-risk-care-coordination-assistant\backend\src\main\java\com\hms\readmission\dto\MlPredictRequest.java
 c:\Users\Administrator\Documents\AI - HMS\ai-hospital-readmission-risk-care-coordination-assistant\backend\src\main\java\com\hms\readmission\dto\MlPredictResponse.java
 c:\Users\Administrator\Documents\AI - HMS\ai-hospital-readmission-risk-care-coordination-assistant\backend\src\main\java\com\hms\readmission\dto\PatientEncounterDTO.java
+c:\Users\Administrator\Documents\AI - HMS\ai-hospital-readmission-risk-care-coordination-assistant\backend\src\main\java\com\hms\readmission\dto\PatientProfileUpdateRequest.java
+c:\Users\Administrator\Documents\AI - HMS\ai-hospital-readmission-risk-care-coordination-assistant\backend\src\main\java\com\hms\readmission\dto\PatientSearchResultDTO.java
 c:\Users\Administrator\Documents\AI - HMS\ai-hospital-readmission-risk-care-coordination-assistant\backend\src\main\java\com\hms\readmission\dto\ReminderDispatchResponseDTO.java
 c:\Users\Administrator\Documents\AI - HMS\ai-hospital-readmission-risk-care-coordination-assistant\backend\src\main\java\com\hms\readmission\dto\RiskFactorDTO.java
 c:\Users\Administrator\Documents\AI - HMS\ai-hospital-readmission-risk-care-coordination-assistant\backend\src\main\java\com\hms\readmission\entity\AuditLog.java

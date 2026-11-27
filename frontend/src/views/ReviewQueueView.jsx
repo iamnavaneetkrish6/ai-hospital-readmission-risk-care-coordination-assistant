@@ -11,9 +11,20 @@ import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import CancelIcon from '@mui/icons-material/Cancel';
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
+import LocalHospitalIcon from '@mui/icons-material/LocalHospital';
+import MedicalServicesIcon from '@mui/icons-material/MedicalServices';
+import FilterAltIcon from '@mui/icons-material/FilterAlt';
 import { worklistApi, patientsApi, reviewsApi } from '../services/api';
 import RiskBadge from '../components/RiskBadge';
 import { useAuth } from '../context/AuthContext';
+
+const DEPARTMENTS = [
+  { key: 'ALL', label: 'All Departments' },
+  { key: 'Cardiology', label: 'Cardiology' },
+  { key: 'Endocrinology & Diabetes', label: 'Endocrinology & Diabetes' },
+  { key: 'General Internal Medicine', label: 'General Internal Medicine' },
+  { key: 'Geriatric Medicine', label: 'Geriatric Medicine' },
+];
 
 export default function ReviewQueueView() {
   const [encounters, setEncounters] = useState([]);
@@ -24,13 +35,21 @@ export default function ReviewQueueView() {
   const [reviewNotes, setReviewNotes] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [alertMsg, setAlertMsg] = useState(null);
+  const [selectedDeptFilter, setSelectedDeptFilter] = useState('ALL');
 
-  const { currentUser, isClinician } = useAuth();
+  const { currentUser, isClinician, isAdmin } = useAuth();
+
+  const isDoctorRole = currentUser?.role === 'CLINICIAN';
 
   const loadPending = async () => {
     setLoading(true);
     try {
-      const data = await worklistApi.getPendingReviews();
+      // Clinicians strictly query by their assigned department/specialisation
+      const deptToQuery = isDoctorRole
+        ? currentUser?.department
+        : (selectedDeptFilter !== 'ALL' ? selectedDeptFilter : undefined);
+
+      const data = await worklistApi.getPendingReviews(deptToQuery);
       setEncounters(data);
     } catch (e) {
       console.error(e);
@@ -41,7 +60,7 @@ export default function ReviewQueueView() {
 
   useEffect(() => {
     loadPending();
-  }, []);
+  }, [currentUser?.id, currentUser?.department, currentUser?.role, selectedDeptFilter]);
 
   const openReviewModal = async (enc) => {
     setSelectedEnc(enc);
@@ -141,7 +160,7 @@ export default function ReviewQueueView() {
         </Box>
 
         <Chip
-          label={isClinician ? `Authorized Clinician: ${currentUser.fullName}` : `Read-Only: ${currentUser.role}`}
+          label={isClinician ? `Authorized Clinician: ${currentUser.fullName} (${currentUser.department || 'Specialist'})` : `Read-Only: ${currentUser.role}`}
           sx={{
             fontWeight: 700,
             borderRadius: 2,
@@ -152,6 +171,70 @@ export default function ReviewQueueView() {
         />
       </Box>
 
+      {/* Specialization Indicator Banner for Clinicians */}
+      {isDoctorRole && (
+        <Alert
+          severity="info"
+          icon={<LocalHospitalIcon sx={{ color: '#0077B6' }} />}
+          sx={{
+            mb: 3,
+            bgcolor: '#F3FAFD',
+            border: '1px solid #ADE8F4',
+            borderRadius: 2.5,
+            '& .MuiAlert-message': { width: '100%' }
+          }}
+        >
+          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 1 }}>
+            <Box>
+              <Typography variant="body2" sx={{ fontWeight: 800, color: '#03045E' }}>
+                Department Specialisation Worklist: {currentUser.fullName} • {currentUser.department}
+              </Typography>
+              <Typography variant="caption" sx={{ color: '#42617A' }}>
+                Clinical Governance Enforced: Attending clinicians receive and review pending cases exclusively for their medical specialisation ({currentUser.department}). Cross-department review is restricted.
+              </Typography>
+            </Box>
+            <Chip
+              label={currentUser.department}
+              size="small"
+              sx={{ bgcolor: '#CAF0F8', color: '#0077B6', fontWeight: 800, border: '1px solid #ADE8F4' }}
+            />
+          </Box>
+        </Alert>
+      )}
+
+      {/* Department Filter Tabs for Admin/Operations Oversight */}
+      {!isDoctorRole && (
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 3, flexWrap: 'wrap' }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8, mr: 1 }}>
+            <FilterAltIcon sx={{ fontSize: 18, color: '#0077B6' }} />
+            <Typography variant="body2" sx={{ fontWeight: 700, color: '#03045E' }}>
+              Filter by Department:
+            </Typography>
+          </Box>
+          {DEPARTMENTS.map((dept) => {
+            const active = selectedDeptFilter === dept.key;
+            return (
+              <Chip
+                key={dept.key}
+                label={dept.label}
+                clickable
+                onClick={() => setSelectedDeptFilter(dept.key)}
+                sx={{
+                  fontWeight: active ? 800 : 600,
+                  fontSize: '0.8rem',
+                  bgcolor: active ? '#0077B6' : '#FFFFFF',
+                  color: active ? '#FFFFFF' : '#03045E',
+                  border: active ? '1px solid #0077B6' : '1px solid #ADE8F4',
+                  '&:hover': {
+                    bgcolor: active ? '#023E8A' : '#F3FAFD',
+                  }
+                }}
+              />
+            );
+          })}
+        </Box>
+      )}
+
       {alertMsg && (
         <Alert severity={alertMsg.type} sx={{ mb: 3 }} onClose={() => setAlertMsg(null)}>
           {alertMsg.text}
@@ -160,7 +243,7 @@ export default function ReviewQueueView() {
 
       {!isClinician && (
         <Alert severity="warning" sx={{ mb: 3 }}>
-          You are currently viewing as <strong>{currentUser.role}</strong>. Clinician approval privileges are restricted to Dr. Sarah Chen (Clinician) or Admin. You can switch personas using the top-right header selector.
+          You are currently viewing as <strong>{currentUser.role}</strong>. Clinician approval privileges are restricted to attending physicians ({currentUser.department || 'Medical Staff'}) or Admin. You can switch doctor personas using the top-right header selector.
         </Alert>
       )}
 
@@ -170,10 +253,10 @@ export default function ReviewQueueView() {
         <Card sx={{ p: 5, textAlign: 'center', border: '1px solid #ADE8F4', borderRadius: 3 }}>
           <CheckCircleIcon sx={{ fontSize: 48, color: '#0077B6', mb: 1.5 }} />
           <Typography variant="h6" sx={{ fontWeight: 700, color: '#03045E' }}>
-            No Pending Reviews in Queue
+            No Pending Reviews for {isDoctorRole ? currentUser.department : selectedDeptFilter === 'ALL' ? 'Any Department' : selectedDeptFilter}
           </Typography>
           <Typography variant="body2" sx={{ color: '#42617A' }}>
-            All assessed hospital encounters have been reviewed by a clinician.
+            All assessed hospital encounters in this department have been reviewed by a clinician.
           </Typography>
         </Card>
       ) : (
@@ -183,6 +266,7 @@ export default function ReviewQueueView() {
               <TableRow>
                 <TableCell sx={{ fontWeight: 700, color: '#023E8A' }}>Patient Nbr</TableCell>
                 <TableCell sx={{ fontWeight: 700, color: '#023E8A' }}>Demographics</TableCell>
+                <TableCell sx={{ fontWeight: 700, color: '#023E8A' }}>Department</TableCell>
                 <TableCell sx={{ fontWeight: 700, color: '#023E8A' }}>Primary Diagnosis</TableCell>
                 <TableCell sx={{ fontWeight: 700, color: '#023E8A' }}>Clinical Utilization</TableCell>
                 <TableCell sx={{ fontWeight: 700, color: '#023E8A' }}>Model Risk Estimate</TableCell>
@@ -200,6 +284,20 @@ export default function ReviewQueueView() {
                   </TableCell>
                   <TableCell sx={{ color: '#42617A', fontWeight: 600 }}>
                     {enc.gender}, {enc.ageBracket}
+                  </TableCell>
+                  <TableCell>
+                    <Chip
+                      icon={<MedicalServicesIcon sx={{ fontSize: '13px !important' }} />}
+                      label={enc.departmentName || 'General Internal Medicine'}
+                      size="small"
+                      sx={{
+                        fontWeight: 700,
+                        fontSize: '0.72rem',
+                        bgcolor: enc.departmentName === 'Cardiology' ? '#FFE4E6' : enc.departmentName === 'Endocrinology & Diabetes' ? '#FEF3C7' : enc.departmentName === 'Geriatric Medicine' ? '#EDE9FE' : '#E0F2FE',
+                        color: enc.departmentName === 'Cardiology' ? '#BE123C' : enc.departmentName === 'Endocrinology & Diabetes' ? '#B45309' : enc.departmentName === 'Geriatric Medicine' ? '#6D28D9' : '#0369A1',
+                        border: '1px solid rgba(0,0,0,0.06)'
+                      }}
+                    />
                   </TableCell>
                   <TableCell>
                     <Chip
@@ -256,9 +354,24 @@ export default function ReviewQueueView() {
       >
         <DialogTitle sx={{ fontWeight: 700, pb: 1 }}>
           Clinician Review & Recommendation Gate
-          <Typography variant="body2" sx={{ color: '#64748B' }}>
-            Patient #{selectedEnc?.patientNbr} • Encounter {selectedEnc?.encounterNbr}
-          </Typography>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mt: 0.5 }}>
+            <Typography variant="body2" sx={{ color: '#64748B' }}>
+              Patient #{selectedEnc?.patientNbr} • Encounter {selectedEnc?.encounterNbr}
+            </Typography>
+            {selectedEnc?.departmentName && (
+              <Chip
+                label={selectedEnc.departmentName}
+                size="small"
+                sx={{
+                  fontWeight: 700,
+                  fontSize: '0.68rem',
+                  bgcolor: '#CAF0F8',
+                  color: '#0077B6',
+                  border: '1px solid #ADE8F4'
+                }}
+              />
+            )}
+          </Box>
         </DialogTitle>
 
         <DialogContent dividers>

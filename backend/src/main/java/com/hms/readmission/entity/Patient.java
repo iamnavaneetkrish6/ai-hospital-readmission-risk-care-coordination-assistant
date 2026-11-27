@@ -27,6 +27,15 @@ public class Patient {
     @Column(name = "contact_phone", length = 30)
     private String contactPhone;
 
+    @Column(name = "emergency_contact", length = 100)
+    private String emergencyContact;
+
+    @Column(name = "address_notes", length = 255)
+    private String addressNotes;
+
+    @Column(name = "care_plan_notes", columnDefinition = "TEXT")
+    private String carePlanNotes;
+
     @Column(name = "is_demo")
     @Builder.Default
     private Boolean isDemo = false;

@@ -37,6 +37,15 @@ public class ReviewService {
             throw new SecurityException("Unauthorized: Only clinicians can review and approve care recommendations.");
         }
 
+        // Specialisation boundary check: Clinicians can only review cases within their department
+        if ("CLINICIAN".equalsIgnoreCase(reviewer.getRole()) && reviewer.getDepartment() != null && !reviewer.getDepartment().trim().isEmpty()) {
+            String encDept = (encounter.getDepartment() != null) ? encounter.getDepartment().getName() : null;
+            if (encDept != null && !encDept.equalsIgnoreCase(reviewer.getDepartment().trim())) {
+                throw new SecurityException("Unauthorized: " + reviewer.getFullName() +
+                        " is assigned to " + reviewer.getDepartment() + " and cannot review cases from " + encDept);
+            }
+        }
+
         String decision = request.getDecision() != null ? request.getDecision().toUpperCase() : "REJECTED";
 
         ClinicianReview review = ClinicianReview.builder()

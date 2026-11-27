@@ -19,8 +19,11 @@ public class WorklistController {
     private final CareTaskService careTaskService;
 
     @GetMapping("/pending-reviews")
-    public ResponseEntity<List<PatientEncounterDTO>> getPendingReviews() {
-        return ResponseEntity.ok(patientService.getPendingReviews());
+    public ResponseEntity<List<PatientEncounterDTO>> getPendingReviews(
+            @RequestParam(value = "department", required = false) String department,
+            @RequestHeader(value = "X-User-Role", required = false) String role,
+            @RequestHeader(value = "X-User-Department", required = false) String userDepartment) {
+        return ResponseEntity.ok(patientService.getPendingReviews(department, role, userDepartment));
     }
 
     @GetMapping("/tasks")

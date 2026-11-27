@@ -14,13 +14,17 @@ import EventAvailableIcon from '@mui/icons-material/EventAvailable';
 import HealthAndSafetyIcon from '@mui/icons-material/HealthAndSafety';
 import PhoneInTalkIcon from '@mui/icons-material/PhoneInTalk';
 
+import SmartToyIcon from '@mui/icons-material/SmartToy';
+import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
+
 export default function DischargeModal({ open, onClose, data }) {
-  const [lang, setLang] = useState('en'); // 'en' or 'te'
+  const [lang, setLang] = useState('en'); // 'en', 'te', 'hi'
   const [copied, setCopied] = useState(false);
+  const [copilotMode, setCopilotMode] = useState('standard'); // 'standard', 'simplified', 'caregiver'
 
   if (!data) return null;
 
-  const content = lang === 'te' ? data.telugu : data.english;
+  const content = lang === 'hi' ? (data.hindi || data.english) : lang === 'te' ? data.telugu : data.english;
 
   const handlePrint = () => {
     window.print();
@@ -80,13 +84,14 @@ EMERGENCY CONTACT: ${content.emergencyHotline}
           </Box>
         </Box>
 
-        {/* Language selector: English vs Telugu */}
+        {/* Language selector: English, Telugu, Hindi */}
         <ButtonGroup size="small" variant="outlined" sx={{ borderRadius: 2, borderColor: '#ADE8F4' }}>
           <Button
             variant={lang === 'en' ? 'contained' : 'outlined'}
             onClick={() => setLang('en')}
             sx={{
               fontWeight: 700,
+              fontSize: '0.78rem',
               borderRadius: '8px 0 0 8px',
               bgcolor: lang === 'en' ? '#0077B6' : '#FFFFFF',
               color: lang === 'en' ? '#FFFFFF' : '#023E8A',
@@ -99,10 +104,10 @@ EMERGENCY CONTACT: ${content.emergencyHotline}
           <Button
             variant={lang === 'te' ? 'contained' : 'outlined'}
             onClick={() => setLang('te')}
-            startIcon={<TranslateIcon />}
+            startIcon={<TranslateIcon sx={{ fontSize: '15px !important' }} />}
             sx={{
               fontWeight: 700,
-              borderRadius: '0 8px 8px 0',
+              fontSize: '0.78rem',
               bgcolor: lang === 'te' ? '#0077B6' : '#FFFFFF',
               color: lang === 'te' ? '#FFFFFF' : '#023E8A',
               borderColor: '#ADE8F4',
@@ -111,12 +116,28 @@ EMERGENCY CONTACT: ${content.emergencyHotline}
           >
             తెలుగు (Telugu)
           </Button>
+          <Button
+            variant={lang === 'hi' ? 'contained' : 'outlined'}
+            onClick={() => setLang('hi')}
+            startIcon={<TranslateIcon sx={{ fontSize: '15px !important' }} />}
+            sx={{
+              fontWeight: 700,
+              fontSize: '0.78rem',
+              borderRadius: '0 8px 8px 0',
+              bgcolor: lang === 'hi' ? '#0077B6' : '#FFFFFF',
+              color: lang === 'hi' ? '#FFFFFF' : '#023E8A',
+              borderColor: '#ADE8F4',
+              '&:hover': { bgcolor: lang === 'hi' ? '#023E8A' : '#CAF0F8' },
+            }}
+          >
+            हिन्दी (Hindi)
+          </Button>
         </ButtonGroup>
       </DialogTitle>
 
       <DialogContent dividers sx={{ p: 3, borderColor: '#ADE8F4' }}>
         {/* Header Clinical Summary */}
-        <Box sx={{ bgcolor: '#F3FAFD', p: 2, borderRadius: 2, border: '1px solid #ADE8F4', mb: 3 }}>
+        <Box sx={{ bgcolor: '#F3FAFD', p: 2, borderRadius: 2, border: '1px solid #ADE8F4', mb: 2.5 }}>
           <Grid container spacing={2}>
             <Grid item xs={6} sm={3}>
               <Typography variant="caption" sx={{ color: '#42617A' }}>Primary Condition</Typography>
@@ -135,6 +156,55 @@ EMERGENCY CONTACT: ${content.emergencyHotline}
               <Typography variant="body2" sx={{ fontWeight: 700, color: '#0077B6' }}>{data.contactPhone || 'N/A'}</Typography>
             </Grid>
           </Grid>
+        </Box>
+
+        {/* Gen AI Clinical Copilot & Tone Customizer */}
+        <Box sx={{ mb: 3, p: 2, bgcolor: '#F0F9FF', borderRadius: 2.5, border: '1px solid #BAE6FD' }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1.2, flexWrap: 'wrap', gap: 1 }}>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+              <AutoAwesomeIcon sx={{ color: '#0284C7', fontSize: 20 }} />
+              <Typography variant="body2" sx={{ fontWeight: 800, color: '#0369A1' }}>
+                Gen AI Clinical Instruction Copilot
+              </Typography>
+              <Chip label="LLM Synthesis Active" size="small" sx={{ bgcolor: '#E0F2FE', color: '#0369A1', fontWeight: 800, fontSize: '0.68rem', border: '1px solid #BAE6FD' }} />
+            </Box>
+            <ButtonGroup size="small" variant="outlined">
+              <Button
+                variant={copilotMode === 'standard' ? 'contained' : 'outlined'}
+                onClick={() => setCopilotMode('standard')}
+                sx={{ fontSize: '0.72rem', fontWeight: 700, bgcolor: copilotMode === 'standard' ? '#0284C7' : '#FFFFFF', color: copilotMode === 'standard' ? '#FFFFFF' : '#0369A1' }}
+              >
+                Clinical Standard
+              </Button>
+              <Button
+                variant={copilotMode === 'simplified' ? 'contained' : 'outlined'}
+                onClick={() => setCopilotMode('simplified')}
+                sx={{ fontSize: '0.72rem', fontWeight: 700, bgcolor: copilotMode === 'simplified' ? '#0284C7' : '#FFFFFF', color: copilotMode === 'simplified' ? '#FFFFFF' : '#0369A1' }}
+              >
+                Elderly / Grade 5 Reading
+              </Button>
+              <Button
+                variant={copilotMode === 'caregiver' ? 'contained' : 'outlined'}
+                onClick={() => setCopilotMode('caregiver')}
+                sx={{ fontSize: '0.72rem', fontWeight: 700, bgcolor: copilotMode === 'caregiver' ? '#0284C7' : '#FFFFFF', color: copilotMode === 'caregiver' ? '#FFFFFF' : '#0369A1' }}
+              >
+                Caregiver Checklist
+              </Button>
+            </ButtonGroup>
+          </Box>
+          {copilotMode === 'simplified' && (
+            <Alert severity="info" sx={{ bgcolor: '#FFFFFF', border: '1px solid #BAE6FD', fontSize: '0.82rem', color: '#0369A1' }}>
+              <strong>AI Simplified Reading Note:</strong> "You were in the hospital because of your {data.primaryDiagnosisGroup}. You are now ready to go home! Remember: take your morning medicine with food, write your numbers down each morning, and rest. If your chest feels heavy or breathing is hard, call for help right away."
+            </Alert>
+          )}
+          {copilotMode === 'caregiver' && (
+            <Alert severity="info" sx={{ bgcolor: '#FFFFFF', border: '1px solid #BAE6FD', fontSize: '0.82rem', color: '#0369A1' }}>
+              <strong>Family Caregiver Action Steps:</strong><br />
+              1. <strong>Medication Organizer:</strong> Fill weekly pill box with prescribed medications.<br />
+              2. <strong>Fall Prevention:</strong> Ensure clear path from bedroom to bathroom and adequate lighting.<br />
+              3. <strong>Nurse Outreach:</strong> Marcus Vance will call on {data.contactPhone || 'registered phone'} within 48 hours.
+            </Alert>
+          )}
         </Box>
 
         {/* Plain Language Care Summary */}

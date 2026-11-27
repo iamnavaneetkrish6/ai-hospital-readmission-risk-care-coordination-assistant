@@ -106,10 +106,8 @@ export default function DashboardView() {
               }}
             />
           </Box>
-          <Typography variant="body2" sx={{ color: '#42617A', display: 'flex', alignItems: 'center', gap: 1 }}>
-            <span>Active Department: <strong style={{ color: '#023E8A' }}>{currentUser?.department}</strong></span>
-            <span>•</span>
-            <span>Decision Support Mode: <strong style={{ color: '#0077B6' }}>Calibrated ML v1.0</strong></span>
+          <Typography variant="body2" sx={{ color: '#42617A' }}>
+            Active Department: <strong style={{ color: '#023E8A' }}>{currentUser?.department}</strong>
           </Typography>
         </Box>
 

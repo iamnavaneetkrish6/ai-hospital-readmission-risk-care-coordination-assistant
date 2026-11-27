@@ -63,13 +63,16 @@ com\hms\readmission\dto\ImportSummaryDTO$RowError.class
 com\hms\readmission\dto\LoginResponse.class
 com\hms\readmission\dto\DischargeSummaryDTO$AppointmentItem.class
 com\hms\readmission\dto\ReminderDispatchResponseDTO$DispatchedReminderItem$DispatchedReminderItemBuilder.class
+com\hms\readmission\dto\PatientProfileUpdateRequest$PatientProfileUpdateRequestBuilder.class
 com\hms\readmission\dto\MlPredictResponse$RiskFactorItem.class
 com\hms\readmission\entity\RiskFactor$RiskFactorBuilder.class
 com\hms\readmission\dto\DashboardSummaryDTO$DashboardSummaryDTOBuilder.class
 com\hms\readmission\config\GlobalExceptionHandler.class
+com\hms\readmission\dto\PatientProfileUpdateRequest.class
 com\hms\readmission\repository\PredictionRepository.class
 com\hms\readmission\dto\LoginRequest.class
 com\hms\readmission\controller\WorklistController.class
+com\hms\readmission\dto\PatientSearchResultDTO$PatientSearchResultDTOBuilder.class
 com\hms\readmission\dto\MlPredictRequest$MlPredictRequestBuilder.class
 com\hms\readmission\service\PatientService.class
 com\hms\readmission\dto\ClinicianReviewRequest$ActionItem$ActionItemBuilder.class
@@ -88,4 +91,5 @@ com\hms\readmission\dto\ReminderDispatchResponseDTO.class
 com\hms\readmission\dto\RiskFactorDTO$RiskFactorDTOBuilder.class
 com\hms\readmission\service\DischargeService.class
 com\hms\readmission\entity\CareTask.class
+com\hms\readmission\dto\PatientSearchResultDTO.class
 com\hms\readmission\service\CareTaskService.class

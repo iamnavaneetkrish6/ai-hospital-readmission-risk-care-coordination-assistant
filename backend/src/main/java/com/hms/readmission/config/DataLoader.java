@@ -41,33 +41,14 @@ public class DataLoader implements CommandLineRunner {
             log.info("Seeded 4 hospital departments.");
         }
 
-        // 2. Seed Users
-        if (userRepository.count() == 0) {
-            userRepository.save(User.builder()
-                    .username("clinician_1")
-                    .password("password")
-                    .fullName("Dr. Sarah Chen, MD")
-                    .role("CLINICIAN")
-                    .department("Cardiology")
-                    .build());
-
-            userRepository.save(User.builder()
-                    .username("coord_1")
-                    .password("password")
-                    .fullName("Marcus Vance, RN")
-                    .role("CARE_COORDINATOR")
-                    .department("Care Coordination")
-                    .build());
-
-            userRepository.save(User.builder()
-                    .username("admin_1")
-                    .password("password")
-                    .fullName("Elena Rostova")
-                    .role("ADMIN")
-                    .department("Hospital Administration")
-                    .build());
-            log.info("Seeded demo users: clinician_1, coord_1, admin_1 (password: 'password').");
-        }
+        // 2. Seed / Ensure Specialised Clinicians for Each Department and Operations Staff
+        ensureUser("clinician_1", "password", "Dr. Sarah Chen, MD", "CLINICIAN", "Cardiology");
+        ensureUser("clinician_2", "password", "Dr. Rajesh Patel, MD", "CLINICIAN", "Endocrinology & Diabetes");
+        ensureUser("clinician_3", "password", "Dr. Emily Watson, MD", "CLINICIAN", "General Internal Medicine");
+        ensureUser("clinician_4", "password", "Dr. Arthur Brooks, MD", "CLINICIAN", "Geriatric Medicine");
+        ensureUser("coord_1", "password", "Marcus Vance, RN", "CARE_COORDINATOR", "Care Coordination");
+        ensureUser("admin_1", "password", "Elena Rostova", "ADMIN", "Hospital Administration");
+        log.info("Ensured specialised clinicians for Cardiology, Endocrinology, GIM, and Geriatrics.");
 
         // 3. Auto-load sample CSV if encounters table is empty
         if (encounterRepository.count() == 0) {
@@ -166,6 +147,25 @@ public class DataLoader implements CommandLineRunner {
                 enc.setDepartment(targetDept);
                 encounterRepository.save(enc);
             }
+        }
+    }
+
+    private void ensureUser(String username, String password, String fullName, String role, String department) {
+        User existing = userRepository.findByUsername(username).orElse(null);
+        if (existing == null) {
+            userRepository.save(User.builder()
+                    .username(username)
+                    .password(password)
+                    .fullName(fullName)
+                    .role(role)
+                    .department(department)
+                    .build());
+            log.info("Seeded user {} ({}) for department {}", username, fullName, department);
+        } else {
+            existing.setFullName(fullName);
+            existing.setRole(role);
+            existing.setDepartment(department);
+            userRepository.save(existing);
         }
     }
 }

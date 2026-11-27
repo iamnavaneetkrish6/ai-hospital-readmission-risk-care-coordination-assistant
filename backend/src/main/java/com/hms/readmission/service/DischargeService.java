@@ -30,9 +30,10 @@ public class DischargeService {
         String diagGroup = encounter.getPrimaryDiagnosisGroup() != null ? encounter.getPrimaryDiagnosisGroup() : "General Internal Medicine";
         String dischargeDateStr = LocalDate.now().format(DateTimeFormatter.ofPattern("dd MMMM yyyy"));
 
-        // Build English content
+        // Build Localized content (English, Telugu, Hindi)
         List<DischargeSummaryDTO.MedicationItem> englishMeds = new ArrayList<>();
         List<DischargeSummaryDTO.MedicationItem> teluguMeds = new ArrayList<>();
+        List<DischargeSummaryDTO.MedicationItem> hindiMeds = new ArrayList<>();
 
         if ("Yes".equalsIgnoreCase(encounter.getDiabetesMed())) {
             englishMeds.add(DischargeSummaryDTO.MedicationItem.builder()
@@ -48,6 +49,13 @@ public class DischargeService {
                     .schedule("రోజుకు రెండుసార్లు భోజనంతో పాటు (ఉదయం & రాత్రి)")
                     .purpose("రక్తంలో చక్కెర స్థాయిని నియంత్రించడానికి")
                     .specialNotes("మందు తీసుకున్న తర్వాత భోజనం మానేయవద్దు. తగినంత నీరు త్రాగండి.")
+                    .build());
+            hindiMeds.add(DischargeSummaryDTO.MedicationItem.builder()
+                    .medicationName("मेटफॉर्मिन हाइड्रोक्लोराइड (Metformin)")
+                    .dosage("500 mg")
+                    .schedule("दिन में दो बार भोजन के साथ (सुबह और रात)")
+                    .purpose("रक्त शर्करा (शुगर) को नियंत्रित करने के लिए")
+                    .specialNotes("दवा लेने के बाद भोजन न छोड़ें। पर्याप्त पानी पिएं।")
                     .build());
         }
 
@@ -66,6 +74,13 @@ public class DischargeService {
                     .purpose("రక్తపోటు నియంత్రణ మరియు గుండె సంరక్షణ కోసం")
                     .specialNotes("ప్రతిరోజూ నిర్ణీత సమయానికే వేసుకోండి. బీపీ నిరంతరం పరీక్షించండి.")
                     .build());
+            hindiMeds.add(DischargeSummaryDTO.MedicationItem.builder()
+                    .medicationName("लिसिनोप्रिल (Lisinopril)")
+                    .dosage("10 mg")
+                    .schedule("सुबह एक बार")
+                    .purpose("रक्तचाप (BP) नियंत्रण और हृदय की सुरक्षा")
+                    .specialNotes("रोजाना एक ही समय पर लें। नियमित रूप से बीपी मापें।")
+                    .build());
         }
 
         englishMeds.add(DischargeSummaryDTO.MedicationItem.builder()
@@ -82,6 +97,13 @@ public class DischargeService {
                 .purpose("రక్తం గడ్డకట్టకుండా కాపాడటానికి")
                 .specialNotes("కడుపులో మంట రాకుండా ఆహారంతో పాటు తీసుకోండి.")
                 .build());
+        hindiMeds.add(DischargeSummaryDTO.MedicationItem.builder()
+                .medicationName("एस्पिरिन (Aspirin 81 mg)")
+                .dosage("81 mg")
+                .schedule("दोपहर के भोजन के साथ दिन में एक बार")
+                .purpose("रक्त के थक्कों को बनने से रोकने के लिए")
+                .specialNotes("पेट की जलन से बचने के लिए हमेशा भोजन के साथ लें।")
+                .build());
 
         List<String> englishWarnings = List.of(
                 "Shortness of breath, chest tightness, or pain spreading to the left arm or jaw",
@@ -97,6 +119,14 @@ public class DischargeService {
                 "కాళ్లలో లేదా పాదాలలో అకస్మాత్తుగా వాపు రావడం లేదా శరీర బరువు వేగంగా పెరగడం",
                 "తీవ్రమైన జ్వరం (101°F కంటే ఎక్కువ) లేదా శరీరంలో ఇన్ఫెక్షన్ లక్షణాలు కనిపించడం",
                 "తీవ్రమైన మైకం, తలతిరగడం లేదా స్పృహ తప్పే పరిస్థితి"
+        );
+
+        List<String> hindiWarnings = List.of(
+                "सांस लेने में अत्यधिक तकलीफ, छाती में भारीपन या बाएं हाथ/जबड़े में दर्द फैलना",
+                "खाली पेट ब्लड शुगर का 250 mg/dL से अधिक होना या 70 mg/dL से नीचे गिरना",
+                "पैरों या टखनों में अचानक सूजन आना या बिना कारण तेजी से वजन बढ़ना",
+                "तेज बुखार (101°F से अधिक) या किसी भी प्रकार के संक्रमण के लक्षण",
+                "अत्यधिक चक्कर आना, बेहोशी या भ्रम की स्थिति होना"
         );
 
         List<DischargeSummaryDTO.AppointmentItem> englishAppts = List.of(
@@ -125,6 +155,19 @@ public class DischargeService {
                         .build()
         );
 
+        List<DischargeSummaryDTO.AppointmentItem> hindiAppts = List.of(
+                DischargeSummaryDTO.AppointmentItem.builder()
+                        .clinicOrDoctor("प्राथमिक स्वास्थ्य एवं फॉलो-अप ओपीडी (Primary Clinic)")
+                        .timeframe("डिस्चार्ज के 7 दिनों के भीतर")
+                        .instructions("यह डिस्चार्ज सारांश और अपनी सभी दवाइयों के डिब्बे साथ लाएं।")
+                        .build(),
+                DischargeSummaryDTO.AppointmentItem.builder()
+                        .clinicOrDoctor("पोस्ट-डिस्चार्ज केयर कोऑर्डिनेटर फोन चेक-इन")
+                        .timeframe("48 घंटे के भीतर")
+                        .instructions("अस्पताल के नंबर +1-555-0199 से आने वाले कॉल को अवश्य उठाएं।")
+                        .build()
+        );
+
         List<String> englishRecovery = List.of(
                 "Follow a low-sodium, heart-healthy diabetic diet with balanced carbohydrates",
                 "Take 15-20 minute light walking sessions daily as tolerated; avoid heavy lifting",
@@ -137,6 +180,13 @@ public class DischargeService {
                 "రోజుకు 15-20 నిమిషాలు నడవడం మంచిది; బరువైన పనులు లేదా బరువులు ఎత్తవద్దు",
                 "ప్రతిరోజూ ఉదయం రక్తపోటు మరియు షుగర్ లెవెల్స్ నోట్ బుక్‌లో రాసుకోండి",
                 "వైద్యుల అనుమతి లేకుండా ఎట్టి పరిస్థితుల్లోనూ మందుల మోతాదును మార్చవద్దు"
+        );
+
+        List<String> hindiRecovery = List.of(
+                "कम नमक वाला, हृदय और मधुमेह के अनुकूल पौष्टिक संतुलित आहार लें",
+                "प्रतिदिन 15-20 मिनट हल्का टहलें; कोई भी भारी वजन उठाने से बचें",
+                "रोजाना सुबह अपना ब्लड प्रेशर और ब्लड शुगर डायरी में नोट करें",
+                "डॉक्टर की सलाह के बिना अपनी दवाओं की खुराक में कोई बदलाव न करें"
         );
 
         DischargeSummaryDTO.LocalizedContent english = DischargeSummaryDTO.LocalizedContent.builder()
@@ -159,6 +209,16 @@ public class DischargeService {
                 .emergencyHotline("+1-555-HELP-911 (24/7 అత్యవసర సహాయం)")
                 .build();
 
+        DischargeSummaryDTO.LocalizedContent hindi = DischargeSummaryDTO.LocalizedContent.builder()
+                .languageName("हिन्दी (Hindi)")
+                .careSummary("अस्पताल में " + encounter.getTimeInHospital() + " दिनों के उपचार के बाद " + diagGroup + " के लिए आपकी स्थिति स्थिर है और आपको डिस्चार्ज किया जा रहा है। पुनः भर्ती के जोखिम को रोकने के लिए व्यक्तिगत देखभाल योजना बनाई गई है। घर पर सुरक्षित स्वास्थ्य लाभ के लिए नीचे दिए गए निर्देशों का पालन करें।")
+                .medications(hindiMeds)
+                .warningSigns(hindiWarnings)
+                .followupAppointments(hindiAppts)
+                .recoveryInstructions(hindiRecovery)
+                .emergencyHotline("+1-555-HELP-911 (24/7 आपातकालीन हेल्पलाइन)")
+                .build();
+
         return DischargeSummaryDTO.builder()
                 .patientNbr(encounter.getPatient().getPatientNbr())
                 .encounterNbr(encounter.getEncounterNbr())
@@ -171,6 +231,7 @@ public class DischargeService {
                 .contactPhone(encounter.getPatient().getContactPhone())
                 .english(english)
                 .telugu(telugu)
+                .hindi(hindi)
                 .build();
     }
 }

@@ -9,11 +9,41 @@ export const DEMO_USERS = [
     fullName: 'Dr. Sarah Chen, MD',
     role: 'CLINICIAN',
     department: 'Cardiology',
-    title: 'Attending Physician',
+    title: 'Attending Cardiologist',
     badgeColor: '#00796B'
   },
   {
     id: 2,
+    username: 'clinician_2',
+    password: 'password',
+    fullName: 'Dr. Rajesh Patel, MD',
+    role: 'CLINICIAN',
+    department: 'Endocrinology & Diabetes',
+    title: 'Attending Endocrinologist',
+    badgeColor: '#0096C7'
+  },
+  {
+    id: 3,
+    username: 'clinician_3',
+    password: 'password',
+    fullName: 'Dr. Emily Watson, MD',
+    role: 'CLINICIAN',
+    department: 'General Internal Medicine',
+    title: 'Attending Internist',
+    badgeColor: '#023E8A'
+  },
+  {
+    id: 4,
+    username: 'clinician_4',
+    password: 'password',
+    fullName: 'Dr. Arthur Brooks, MD',
+    role: 'CLINICIAN',
+    department: 'Geriatric Medicine',
+    title: 'Attending Geriatrician',
+    badgeColor: '#5C6BC0'
+  },
+  {
+    id: 5,
     username: 'coord_1',
     password: 'password',
     fullName: 'Marcus Vance, RN',
@@ -23,7 +53,7 @@ export const DEMO_USERS = [
     badgeColor: '#1565C0'
   },
   {
-    id: 3,
+    id: 6,
     username: 'admin_1',
     password: 'password',
     fullName: 'Elena Rostova',

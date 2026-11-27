@@ -23,6 +23,9 @@ api.interceptors.request.use((config) => {
       if (user.role) {
         config.headers['X-User-Role'] = user.role;
       }
+      if (user.department) {
+        config.headers['X-User-Department'] = user.department;
+      }
     }
   } catch (e) {
     console.error('Error attaching auth headers:', e);
@@ -40,16 +43,24 @@ export const dashboardApi = {
 
 export const patientsApi = {
   getAll: () => api.get('/patients').then(res => res.data),
+  search: (query, limit = 15) => api.get('/patients/search', { params: { q: query, limit } }).then(res => res.data),
   getDetails: (id) => api.get(`/patients/${id}`).then(res => res.data),
   getRecommendations: (id) => api.get(`/patients/${id}/recommendations`).then(res => res.data),
   getDischargeSummary: (id) => api.get(`/patients/${id}/discharge-summary`).then(res => res.data),
+  updateProfile: (id, data) => api.put(`/patients/${id}/profile`, data).then(res => res.data),
   importCsv: (formData) => api.post('/patients/import', formData, {
     headers: { 'Content-Type': 'multipart/form-data' }
   }).then(res => res.data),
 };
 
 export const worklistApi = {
-  getPendingReviews: () => api.get('/worklist/pending-reviews').then(res => res.data),
+  getPendingReviews: (department) => {
+    const params = {};
+    if (department && department !== 'ALL') {
+      params.department = department;
+    }
+    return api.get('/worklist/pending-reviews', { params }).then(res => res.data);
+  },
   getTasks: (status) => api.get('/worklist/tasks', { params: { status } }).then(res => res.data),
   triggerReminders: () => api.post('/worklist/trigger-reminders').then(res => res.data),
 };

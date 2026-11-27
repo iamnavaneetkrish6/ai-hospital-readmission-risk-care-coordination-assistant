@@ -27,6 +27,21 @@ public class PatientController {
         return ResponseEntity.ok(patientService.getAllEncounters());
     }
 
+    @GetMapping("/search")
+    public ResponseEntity<com.hms.readmission.dto.PatientSearchResultDTO> searchPatients(
+            @RequestParam(value = "q", required = false, defaultValue = "") String query,
+            @RequestParam(value = "limit", required = false, defaultValue = "15") int limit) {
+        return ResponseEntity.ok(patientService.searchPatients(query, limit));
+    }
+
+    @PutMapping("/{encounterId}/profile")
+    public ResponseEntity<PatientEncounterDTO> updatePatientProfile(
+            @PathVariable Long encounterId,
+            @RequestBody com.hms.readmission.dto.PatientProfileUpdateRequest request,
+            @RequestHeader(value = "X-User-Role", required = false, defaultValue = "CLINICIAN") String userRole) {
+        return ResponseEntity.ok(patientService.updatePatientProfile(encounterId, request, userRole));
+    }
+
     @GetMapping("/{encounterId}")
     public ResponseEntity<PatientEncounterDTO> getPatientDetails(@PathVariable Long encounterId) {
         return ResponseEntity.ok(patientService.getEncounterDetails(encounterId));

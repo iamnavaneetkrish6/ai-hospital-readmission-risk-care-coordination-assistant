@@ -21,6 +21,7 @@ public class DischargeSummaryDTO {
     // Localized discharge content
     private LocalizedContent english;
     private LocalizedContent telugu;
+    private LocalizedContent hindi;
 
     @Data
     @NoArgsConstructor

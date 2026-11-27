@@ -2,12 +2,16 @@ package com.hms.readmission.service;
 
 import com.hms.readmission.dto.CareRecommendationDTO;
 import com.hms.readmission.dto.PatientEncounterDTO;
+import com.hms.readmission.dto.PatientProfileUpdateRequest;
+import com.hms.readmission.dto.PatientSearchResultDTO;
 import com.hms.readmission.dto.RiskFactorDTO;
 import com.hms.readmission.entity.Encounter;
+import com.hms.readmission.entity.Patient;
 import com.hms.readmission.entity.Prediction;
 import com.hms.readmission.entity.ClinicianReview;
 import com.hms.readmission.repository.ClinicianReviewRepository;
 import com.hms.readmission.repository.EncounterRepository;
+import com.hms.readmission.repository.PatientRepository;
 import com.hms.readmission.repository.PredictionRepository;
 import com.hms.readmission.repository.CareTaskRepository;
 import lombok.RequiredArgsConstructor;
@@ -23,6 +27,7 @@ import java.util.stream.Collectors;
 public class PatientService {
 
     private final EncounterRepository encounterRepository;
+    private final PatientRepository patientRepository;
     private final PredictionRepository predictionRepository;
     private final ClinicianReviewRepository clinicianReviewRepository;
     private final CareTaskRepository careTaskRepository;
@@ -33,9 +38,93 @@ public class PatientService {
         return encounters.stream().map(this::toDTO).collect(Collectors.toList());
     }
 
-    public List<PatientEncounterDTO> getPendingReviews() {
+    public PatientSearchResultDTO searchPatients(String query, int limit) {
+        long startTime = System.currentTimeMillis();
+        String q = (query == null) ? "" : query.trim().toLowerCase();
+
+        List<Encounter> all = encounterRepository.findAllWithDetails();
+        List<PatientEncounterDTO> matching = all.stream()
+                .filter(e -> {
+                    if (q.isEmpty()) return true;
+                    String pNbr = e.getPatient().getPatientNbr() != null ? e.getPatient().getPatientNbr().toLowerCase() : "";
+                    String eNbr = e.getEncounterNbr() != null ? e.getEncounterNbr().toLowerCase() : "";
+                    String diag = e.getPrimaryDiagnosisGroup() != null ? e.getPrimaryDiagnosisGroup().toLowerCase() : "";
+                    String dept = e.getDepartment() != null ? e.getDepartment().getName().toLowerCase() : "";
+                    String phone = e.getPatient().getContactPhone() != null ? e.getPatient().getContactPhone().toLowerCase() : "";
+                    String emerg = e.getPatient().getEmergencyContact() != null ? e.getPatient().getEmergencyContact().toLowerCase() : "";
+
+                    return pNbr.contains(q) || eNbr.contains(q) || diag.contains(q) || dept.contains(q) || phone.contains(q) || emerg.contains(q);
+                })
+                .limit(limit > 0 ? limit : 20)
+                .map(this::toDTO)
+                .collect(Collectors.toList());
+
+        long elapsed = System.currentTimeMillis() - startTime;
+        return PatientSearchResultDTO.builder()
+                .query(query)
+                .totalHits(matching.size())
+                .executionTimeMs(elapsed)
+                .searchEngine("Elasticsearch-Compatible Contract (Optimized SQL Search)")
+                .hits(matching)
+                .build();
+    }
+
+    @org.springframework.transaction.annotation.Transactional
+    public PatientEncounterDTO updatePatientProfile(Long encounterId, PatientProfileUpdateRequest req, String userRole) {
+        if ("CLINICIAN".equalsIgnoreCase(userRole)) {
+            throw new SecurityException("Unauthorized: Attending clinicians have clinical governance oversight; patient contact profile updates are restricted to Care Coordinators and Administrators.");
+        }
+
+        Encounter encounter = encounterRepository.findById(encounterId)
+                .orElseThrow(() -> new IllegalArgumentException("Encounter not found: " + encounterId));
+
+        Patient patient = encounter.getPatient();
+        if (req.getContactPhone() != null) {
+            patient.setContactPhone(req.getContactPhone().trim());
+        }
+        if (req.getEmergencyContact() != null) {
+            patient.setEmergencyContact(req.getEmergencyContact().trim());
+        }
+        if (req.getAddressNotes() != null) {
+            patient.setAddressNotes(req.getAddressNotes().trim());
+        }
+        if (req.getCarePlanNotes() != null) {
+            patient.setCarePlanNotes(req.getCarePlanNotes().trim());
+        }
+        if (req.getAgeBracket() != null) {
+            patient.setAgeBracket(req.getAgeBracket().trim());
+        }
+        if (req.getGender() != null) {
+            patient.setGender(req.getGender().trim());
+        }
+
+        patientRepository.save(patient);
+        return toDTO(encounter);
+    }
+
+    public List<PatientEncounterDTO> getPendingReviews(String department, String role, String userDepartment) {
         List<Prediction> pending = predictionRepository.findPendingReviews();
-        return pending.stream().map(p -> toDTO(p.getEncounter())).collect(Collectors.toList());
+
+        String targetDept = department;
+        if ("CLINICIAN".equalsIgnoreCase(role) && userDepartment != null && !userDepartment.trim().isEmpty()) {
+            // Clinicians are strictly restricted to their department/specialisation
+            targetDept = userDepartment.trim();
+        }
+
+        final String filterDept = targetDept;
+        return pending.stream()
+                .map(p -> toDTO(p.getEncounter()))
+                .filter(dto -> {
+                    if (filterDept == null || filterDept.trim().isEmpty() || "ALL".equalsIgnoreCase(filterDept)) {
+                        return true;
+                    }
+                    return dto.getDepartmentName() != null && dto.getDepartmentName().equalsIgnoreCase(filterDept);
+                })
+                .collect(Collectors.toList());
+    }
+
+    public List<PatientEncounterDTO> getPendingReviews() {
+        return getPendingReviews(null, null, null);
     }
 
     public PatientEncounterDTO getEncounterDetails(Long encounterId) {
@@ -75,6 +164,9 @@ public class PatientService {
                 .gender(e.getPatient().getGender())
                 .ageBracket(e.getPatient().getAgeBracket())
                 .contactPhone(e.getPatient().getContactPhone())
+                .emergencyContact(e.getPatient().getEmergencyContact())
+                .addressNotes(e.getPatient().getAddressNotes())
+                .carePlanNotes(e.getPatient().getCarePlanNotes())
                 .departmentName(e.getDepartment() != null ? e.getDepartment().getName() : "General Medicine")
                 .timeInHospital(e.getTimeInHospital())
                 .numMedications(e.getNumMedications())

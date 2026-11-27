@@ -15,6 +15,9 @@ public class PatientEncounterDTO {
     private String gender;
     private String ageBracket;
     private String contactPhone;
+    private String emergencyContact;
+    private String addressNotes;
+    private String carePlanNotes;
     private String departmentName;
     private Integer timeInHospital;
     private Integer numMedications;
