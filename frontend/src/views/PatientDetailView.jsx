@@ -49,14 +49,14 @@ export default function PatientDetailView() {
 
   return (
     <Box sx={{ p: { xs: 2, md: 3.5 }, maxWidth: 1440, mx: 'auto' }}>
-      {/* Healthray Top Patient Header Bar */}
+      {/* Healthray Top Patient Header Bar with Coolors Palette */}
       <Box
         sx={{
           bgcolor: '#FFFFFF',
           p: { xs: 2.5, md: 3 },
           borderRadius: 3.5,
-          border: '1px solid #E2E8F0',
-          boxShadow: '0 4px 20px -2px rgba(15, 23, 42, 0.04)',
+          border: '1px solid #ADE8F4',
+          boxShadow: '0 4px 20px -2px rgba(3, 4, 94, 0.04)',
           mb: 3.5,
           display: 'flex',
           flexDirection: { xs: 'column', md: 'row' },
@@ -71,22 +71,22 @@ export default function PatientDetailView() {
             onClick={() => navigate('/patients')}
             variant="outlined"
             size="small"
-            sx={{ borderRadius: 2, fontWeight: 700, borderColor: '#CBD5E1', color: '#475569' }}
+            sx={{ borderRadius: 2, fontWeight: 700, borderColor: '#ADE8F4', color: '#023E8A', bgcolor: '#FFFFFF' }}
           >
             Registry
           </Button>
           <Box>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-              <Typography variant="h5" sx={{ fontWeight: 800, color: '#0F172A', letterSpacing: '-0.02em' }}>
+              <Typography variant="h5" sx={{ fontWeight: 800, color: '#03045E', letterSpacing: '-0.02em' }}>
                 Patient Risk Profile: #{patient.patientNbr}
               </Typography>
               <Chip
                 label={patient.isDemo ? 'Synthetic Demo' : 'UCI Dataset'}
                 size="small"
-                sx={{ fontWeight: 700, fontSize: '0.68rem', bgcolor: 'rgba(2, 132, 199, 0.1)', color: '#0284C7' }}
+                sx={{ fontWeight: 700, fontSize: '0.68rem', bgcolor: '#CAF0F8', color: '#0077B6', border: '1px solid #ADE8F4' }}
               />
             </Box>
-            <Typography variant="caption" sx={{ color: '#64748B' }}>
+            <Typography variant="caption" sx={{ color: '#42617A' }}>
               Encounter: <strong>{patient.encounterNbr}</strong> • Department: <strong>{patient.departmentName || 'General Medicine'}</strong>
             </Typography>
           </Box>
@@ -94,15 +94,17 @@ export default function PatientDetailView() {
 
         <Button
           variant="contained"
-          color="primary"
           size="medium"
           startIcon={<DescriptionIcon />}
           onClick={openDischargeModal}
           sx={{
             borderRadius: 2.5,
             fontWeight: 700,
-            background: 'linear-gradient(135deg, #0284C7 0%, #0369A1 100%)',
-            boxShadow: '0 4px 12px rgba(2, 132, 199, 0.25)',
+            background: 'linear-gradient(135deg, #023E8A 0%, #0077B6 100%)',
+            boxShadow: '0 4px 12px rgba(0, 119, 182, 0.25)',
+            '&:hover': {
+              background: 'linear-gradient(135deg, #03045E 0%, #023E8A 100%)',
+            },
           }}
         >
           Discharge Instructions (EN / తెలుగు)
@@ -113,63 +115,63 @@ export default function PatientDetailView() {
       <Grid container spacing={3}>
         {/* Left Column: Demographics & Clinical Attributes */}
         <Grid item xs={12} md={4}>
-          <Card sx={{ mb: 3 }}>
+          <Card sx={{ mb: 3, border: '1px solid #ADE8F4', borderRadius: 3 }}>
             <CardContent sx={{ p: 2.5 }}>
-              <Typography variant="overline" sx={{ fontWeight: 700, color: '#64748B' }}>
+              <Typography variant="overline" sx={{ fontWeight: 800, color: '#023E8A' }}>
                 PATIENT DEMOGRAPHICS
               </Typography>
               <Box sx={{ mt: 1.5, display: 'flex', flexDirection: 'column', gap: 1 }}>
                 <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <Typography variant="body2" sx={{ color: '#64748B' }}>Age Bracket:</Typography>
-                  <Typography variant="body2" sx={{ fontWeight: 600 }}>{patient.ageBracket}</Typography>
+                  <Typography variant="body2" sx={{ color: '#42617A' }}>Age Bracket:</Typography>
+                  <Typography variant="body2" sx={{ fontWeight: 700, color: '#03045E' }}>{patient.ageBracket}</Typography>
                 </Box>
                 <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <Typography variant="body2" sx={{ color: '#64748B' }}>Gender:</Typography>
-                  <Typography variant="body2" sx={{ fontWeight: 600 }}>{patient.gender}</Typography>
+                  <Typography variant="body2" sx={{ color: '#42617A' }}>Gender:</Typography>
+                  <Typography variant="body2" sx={{ fontWeight: 700, color: '#03045E' }}>{patient.gender}</Typography>
                 </Box>
                 <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <Typography variant="body2" sx={{ color: '#64748B' }}>Contact Phone:</Typography>
-                  <Typography variant="body2" sx={{ fontWeight: 600 }}>{patient.contactPhone || 'N/A'}</Typography>
+                  <Typography variant="body2" sx={{ color: '#42617A' }}>Contact Phone:</Typography>
+                  <Typography variant="body2" sx={{ fontWeight: 700, color: '#0077B6' }}>{patient.contactPhone || 'N/A'}</Typography>
                 </Box>
                 <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <Typography variant="body2" sx={{ color: '#64748B' }}>Admitting Department:</Typography>
-                  <Typography variant="body2" sx={{ fontWeight: 600 }}>{patient.departmentName}</Typography>
+                  <Typography variant="body2" sx={{ color: '#42617A' }}>Admitting Department:</Typography>
+                  <Typography variant="body2" sx={{ fontWeight: 700, color: '#03045E' }}>{patient.departmentName}</Typography>
                 </Box>
               </Box>
 
-              <Divider sx={{ my: 2 }} />
+              <Divider sx={{ my: 2, borderColor: '#ADE8F4' }} />
 
-              <Typography variant="overline" sx={{ fontWeight: 700, color: '#64748B' }}>
+              <Typography variant="overline" sx={{ fontWeight: 800, color: '#023E8A' }}>
                 ENCOUNTER CLINICAL CONTEXT
               </Typography>
               <Box sx={{ mt: 1.5, display: 'flex', flexDirection: 'column', gap: 1 }}>
                 <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <Typography variant="body2" sx={{ color: '#64748B' }}>Primary Diagnosis:</Typography>
-                  <Typography variant="body2" sx={{ fontWeight: 600 }}>{patient.primaryDiagnosisGroup}</Typography>
+                  <Typography variant="body2" sx={{ color: '#42617A' }}>Primary Diagnosis:</Typography>
+                  <Typography variant="body2" sx={{ fontWeight: 700, color: '#03045E' }}>{patient.primaryDiagnosisGroup}</Typography>
                 </Box>
                 <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <Typography variant="body2" sx={{ color: '#64748B' }}>Length of Stay:</Typography>
-                  <Typography variant="body2" sx={{ fontWeight: 600 }}>{patient.timeInHospital} days</Typography>
+                  <Typography variant="body2" sx={{ color: '#42617A' }}>Length of Stay:</Typography>
+                  <Typography variant="body2" sx={{ fontWeight: 700, color: '#03045E' }}>{patient.timeInHospital} days</Typography>
                 </Box>
                 <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <Typography variant="body2" sx={{ color: '#64748B' }}>Medications Count:</Typography>
-                  <Typography variant="body2" sx={{ fontWeight: 600 }}>{patient.numMedications} distinct</Typography>
+                  <Typography variant="body2" sx={{ color: '#42617A' }}>Medications Count:</Typography>
+                  <Typography variant="body2" sx={{ fontWeight: 700, color: '#03045E' }}>{patient.numMedications} distinct</Typography>
                 </Box>
                 <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <Typography variant="body2" sx={{ color: '#64748B' }}>Lab Procedures:</Typography>
-                  <Typography variant="body2" sx={{ fontWeight: 600 }}>{patient.numLabProcedures}</Typography>
+                  <Typography variant="body2" sx={{ color: '#42617A' }}>Lab Procedures:</Typography>
+                  <Typography variant="body2" sx={{ fontWeight: 700, color: '#03045E' }}>{patient.numLabProcedures}</Typography>
                 </Box>
                 <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <Typography variant="body2" sx={{ color: '#64748B' }}>Prior Inpatient Admissions:</Typography>
-                  <Typography variant="body2" sx={{ fontWeight: 600 }}>{patient.numberInpatient || 0}</Typography>
+                  <Typography variant="body2" sx={{ color: '#42617A' }}>Prior Inpatient Admissions:</Typography>
+                  <Typography variant="body2" sx={{ fontWeight: 700, color: '#03045E' }}>{patient.numberInpatient || 0}</Typography>
                 </Box>
                 <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <Typography variant="body2" sx={{ color: '#64748B' }}>Diabetes Medication:</Typography>
-                  <Typography variant="body2" sx={{ fontWeight: 600 }}>{patient.diabetesMed}</Typography>
+                  <Typography variant="body2" sx={{ color: '#42617A' }}>Diabetes Medication:</Typography>
+                  <Typography variant="body2" sx={{ fontWeight: 700, color: '#03045E' }}>{patient.diabetesMed}</Typography>
                 </Box>
                 <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <Typography variant="body2" sx={{ color: '#64748B' }}>Dosage Regimen Change:</Typography>
-                  <Typography variant="body2" sx={{ fontWeight: 600 }}>{patient.changeStatus}</Typography>
+                  <Typography variant="body2" sx={{ color: '#42617A' }}>Dosage Regimen Change:</Typography>
+                  <Typography variant="body2" sx={{ fontWeight: 700, color: '#03045E' }}>{patient.changeStatus}</Typography>
                 </Box>
               </Box>
             </CardContent>
@@ -178,14 +180,14 @@ export default function PatientDetailView() {
 
         {/* Right Column: Model Estimate & Genuine Explainability Factors */}
         <Grid item xs={12} md={8}>
-          <Card sx={{ mb: 3 }}>
+          <Card sx={{ mb: 3, border: '1px solid #ADE8F4', borderRadius: 3 }}>
             <CardContent sx={{ p: 3 }}>
               <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 2 }}>
                 <Box>
-                  <Typography variant="h6" sx={{ fontWeight: 700 }}>
+                  <Typography variant="h6" sx={{ fontWeight: 800, color: '#03045E' }}>
                     30-Day Readmission Risk Assessment
                   </Typography>
-                  <Typography variant="caption" sx={{ color: '#64748B' }}>
+                  <Typography variant="caption" sx={{ color: '#42617A' }}>
                     Model Version: {patient.modelVersion || 'v1.0-logreg-calibrated'} • Inference Calibrated
                   </Typography>
                 </Box>
@@ -195,12 +197,12 @@ export default function PatientDetailView() {
                 />
               </Box>
 
-              <Divider sx={{ my: 2 }} />
+              <Divider sx={{ my: 2, borderColor: '#ADE8F4' }} />
 
-              <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1, color: '#0F172A' }}>
+              <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1, color: '#03045E' }}>
                 Key Model-Derived Contributing Factors (Explainability):
               </Typography>
-              <Typography variant="caption" sx={{ color: '#64748B', display: 'block', mb: 2 }}>
+              <Typography variant="caption" sx={{ color: '#42617A', display: 'block', mb: 2 }}>
                 Feature attributions derived from mathematical model coefficients (PRD Section 6.5). Green indicates protective factors reducing risk; red indicates drivers increasing readmission risk.
               </Typography>
 
@@ -212,8 +214,8 @@ export default function PatientDetailView() {
                       sx={{
                         p: 1.5,
                         borderRadius: 2,
-                        bgcolor: '#F8FAFC',
-                        border: '1px solid #E2E8F0',
+                        bgcolor: '#F3FAFD',
+                        border: '1px solid #ADE8F4',
                         display: 'flex',
                         justifyContent: 'space-between',
                         alignItems: 'center',
@@ -223,13 +225,13 @@ export default function PatientDetailView() {
                         {rf.direction === 'INCREASES_RISK' ? (
                           <ArrowUpwardIcon sx={{ color: '#D32F2F', fontSize: 20 }} />
                         ) : (
-                          <ArrowDownwardIcon sx={{ color: '#2E7D32', fontSize: 20 }} />
+                          <ArrowDownwardIcon sx={{ color: '#0077B6', fontSize: 20 }} />
                         )}
                         <Box>
-                          <Typography variant="body2" sx={{ fontWeight: 700 }}>
+                          <Typography variant="body2" sx={{ fontWeight: 700, color: '#03045E' }}>
                             {rf.featureLabel}
                           </Typography>
-                          <Typography variant="caption" sx={{ color: '#64748B' }}>
+                          <Typography variant="caption" sx={{ color: '#42617A' }}>
                             Patient value: <strong>{rf.value}</strong>
                           </Typography>
                         </Box>
@@ -240,8 +242,9 @@ export default function PatientDetailView() {
                         size="small"
                         sx={{
                           fontWeight: 700,
-                          bgcolor: rf.direction === 'INCREASES_RISK' ? '#FFEBEE' : '#E8F5E9',
-                          color: rf.direction === 'INCREASES_RISK' ? '#C62828' : '#2E7D32',
+                          bgcolor: rf.direction === 'INCREASES_RISK' ? '#FFEBEE' : '#CAF0F8',
+                          color: rf.direction === 'INCREASES_RISK' ? '#C62828' : '#023E8A',
+                          border: rf.direction === 'INCREASES_RISK' ? '1px solid #FFCDD2' : '1px solid #ADE8F4',
                         }}
                       />
                     </Box>

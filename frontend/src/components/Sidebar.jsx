@@ -26,14 +26,14 @@ export default function Sidebar() {
       items: [
         { label: 'Department Dashboard', icon: <DashboardIcon />, path: '/', roles: ['CLINICIAN', 'CARE_COORDINATOR', 'ADMIN'] },
         { label: 'Review Queue', icon: <RateReviewIcon />, path: '/reviews', roles: ['CLINICIAN', 'ADMIN'], badge: 'Triage', badgeColor: '#EF4444' },
-        { label: 'Coordinator Worklist', icon: <AssignmentIcon />, path: '/worklist', roles: ['CARE_COORDINATOR', 'ADMIN'], badge: 'Active', badgeColor: '#0284C7' },
+        { label: 'Coordinator Worklist', icon: <AssignmentIcon />, path: '/worklist', roles: ['CARE_COORDINATOR', 'ADMIN'], badge: 'Active', badgeColor: '#0077B6' },
       ],
     },
     {
       title: 'PATIENT DATA',
       items: [
         { label: 'Patient Registry', icon: <PeopleIcon />, path: '/patients', roles: ['CLINICIAN', 'CARE_COORDINATOR', 'ADMIN'] },
-        { label: 'Data Ingestion (CSV)', icon: <UploadFileIcon />, path: '/import', roles: ['ADMIN'], badge: 'Admin', badgeColor: '#8B5CF6' },
+        { label: 'Data Ingestion (CSV)', icon: <UploadFileIcon />, path: '/import', roles: ['ADMIN'], badge: 'Admin', badgeColor: '#023E8A' },
       ],
     },
     {
@@ -54,12 +54,12 @@ export default function Sidebar() {
           width: DRAWER_WIDTH,
           boxSizing: 'border-box',
           bgcolor: '#FFFFFF',
-          borderRight: '1px solid #E2E8F0',
+          borderRight: '1px solid #D5EFF5',
           top: 64,
           height: 'calc(100% - 64px)',
           display: 'flex',
           flexDirection: 'column',
-          boxShadow: '2px 0 8px 0 rgba(15, 23, 42, 0.02)',
+          boxShadow: '2px 0 8px 0 rgba(3, 4, 94, 0.03)',
         },
       }}
     >
@@ -75,7 +75,7 @@ export default function Sidebar() {
               <Typography
                 variant="caption"
                 sx={{
-                  color: '#94A3B8',
+                  color: '#42617A',
                   fontWeight: 800,
                   fontSize: '0.68rem',
                   letterSpacing: '0.08em',
@@ -100,21 +100,22 @@ export default function Sidebar() {
                           px: 1.5,
                           transition: 'all 0.15s ease-in-out',
                           '&.Mui-selected': {
-                            bgcolor: 'rgba(2, 132, 199, 0.09)',
-                            color: '#0284C7',
-                            fontWeight: 700,
-                            '& .MuiListItemIcon-root': { color: '#0284C7' },
-                            '&:hover': { bgcolor: 'rgba(2, 132, 199, 0.13)' },
+                            bgcolor: '#CAF0F8',
+                            color: '#0077B6',
+                            fontWeight: 800,
+                            borderRight: '3px solid #0077B6',
+                            '& .MuiListItemIcon-root': { color: '#0077B6' },
+                            '&:hover': { bgcolor: '#ADE8F4' },
                           },
                           '&:hover': {
-                            bgcolor: '#F1F5F9',
+                            bgcolor: '#F3FAFD',
                           },
                         }}
                       >
                         <ListItemIcon
                           sx={{
                             minWidth: 34,
-                            color: selected ? '#0284C7' : '#64748B',
+                            color: selected ? '#0077B6' : '#42617A',
                           }}
                         >
                           {item.icon}
@@ -123,8 +124,8 @@ export default function Sidebar() {
                           primary={item.label}
                           primaryTypographyProps={{
                             fontSize: '0.85rem',
-                            fontWeight: selected ? 700 : 500,
-                            color: selected ? '#0284C7' : '#1E293B',
+                            fontWeight: selected ? 800 : 600,
+                            color: selected ? '#0077B6' : '#03045E',
                           }}
                         />
                         {item.badge && (
@@ -134,10 +135,10 @@ export default function Sidebar() {
                             sx={{
                               height: 19,
                               fontSize: '0.65rem',
-                              fontWeight: 700,
+                              fontWeight: 800,
                               bgcolor: `${item.badgeColor}15`,
                               color: item.badgeColor,
-                              border: `1px solid ${item.badgeColor}30`,
+                              border: `1px solid ${item.badgeColor}35`,
                             }}
                           />
                         )}
@@ -151,42 +152,6 @@ export default function Sidebar() {
         })}
       </Box>
 
-      {/* Bottom Health Status Pill */}
-      <Box sx={{ p: 2, mt: 'auto', borderTop: '1px solid #F1F5F9' }}>
-        <Box
-          sx={{
-            bgcolor: '#F8FAFC',
-            p: 1.8,
-            borderRadius: 2.5,
-            border: '1px solid #E2E8F0',
-          }}
-        >
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 0.5 }}>
-            <CircleIcon sx={{ fontSize: 9, color: '#10B981' }} />
-            <Typography variant="caption" sx={{ fontWeight: 800, color: '#0F172A' }}>
-              ML Decision Engine
-            </Typography>
-            <Chip
-              label="ONLINE"
-              size="small"
-              sx={{
-                ml: 'auto',
-                height: 16,
-                fontSize: '0.6rem',
-                fontWeight: 800,
-                bgcolor: '#DCFCE7',
-                color: '#15803D',
-              }}
-            />
-          </Box>
-          <Typography variant="caption" sx={{ color: '#64748B', display: 'block', fontSize: '0.72rem' }}>
-            FastAPI v1.0 • Calibrated Sigmoid
-          </Typography>
-          <Typography variant="caption" sx={{ color: '#94A3B8', display: 'block', fontSize: '0.68rem', mt: 0.3 }}>
-            MySQL 8 • Schema Validated
-          </Typography>
-        </Box>
-      </Box>
     </Drawer>
   );
 }

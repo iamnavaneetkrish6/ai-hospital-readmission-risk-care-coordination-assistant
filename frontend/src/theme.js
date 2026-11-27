@@ -1,22 +1,35 @@
 import { createTheme } from '@mui/material/styles';
 
+// Palette source: https://coolors.co/palette/03045e-023e8a-0077b6-0096c7-00b4d8-48cae4-90e0ef-ade8f4-caf0f8
+export const COOLORS = {
+  navyDark: '#03045E',
+  blueDeep: '#023E8A',
+  blueClassic: '#0077B6',
+  cyanPacific: '#0096C7',
+  skyVivid: '#00B4D8',
+  skyLight: '#48CAE4',
+  cyanPale: '#90E0EF',
+  iceSoft: '#ADE8F4',
+  iceLightest: '#CAF0F8',
+};
+
 const theme = createTheme({
   palette: {
     mode: 'light',
     primary: {
-      main: '#0284C7', // Healthray Vibrant Medical Cyan/Blue
-      light: '#38BDF8',
-      dark: '#0369A1',
+      main: '#0077B6', // Classic Ocean Blue
+      light: '#00B4D8', // Sky Vivid
+      dark: '#023E8A', // Deep Blue
       contrastText: '#FFFFFF',
     },
     secondary: {
-      main: '#0F766E', // Deep Clinical Teal
-      light: '#14B8A6',
-      dark: '#115E59',
+      main: '#0096C7', // Pacific Cyan
+      light: '#48CAE4', // Light Sky Blue
+      dark: '#03045E', // Navy Dark
       contrastText: '#FFFFFF',
     },
     background: {
-      default: '#F8FAFC', // Ultra-clean clinical slate
+      default: '#F7FAFC',
       paper: '#FFFFFF',
     },
     error: {
@@ -35,51 +48,84 @@ const theme = createTheme({
       dark: '#047857',
     },
     info: {
-      main: '#3B82F6',
-      light: '#DBEAFE',
-      dark: '#1D4ED8',
+      main: '#0096C7',
+      light: '#CAF0F8',
+      dark: '#023E8A',
     },
     text: {
-      primary: '#0F172A', // Slate 900
-      secondary: '#64748B', // Slate 500
+      primary: '#03045E', // Deep Midnight Navy
+      secondary: '#42617A', // Slate Blue
     },
-    divider: '#E2E8F0',
+    divider: '#ADE8F4',
   },
   typography: {
-    fontFamily: '"Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-    h4: {
+    fontFamily: '"Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+    h1: {
+      fontFamily: '"Inter", "Plus Jakarta Sans", sans-serif',
       fontWeight: 800,
-      color: '#0F172A',
+      letterSpacing: '-0.03em',
+    },
+    h2: {
+      fontFamily: '"Inter", "Plus Jakarta Sans", sans-serif',
+      fontWeight: 800,
+      letterSpacing: '-0.025em',
+    },
+    h3: {
+      fontFamily: '"Inter", "Plus Jakarta Sans", sans-serif',
+      fontWeight: 800,
+      letterSpacing: '-0.02em',
+    },
+    h4: {
+      fontFamily: '"Inter", "Plus Jakarta Sans", sans-serif',
+      fontWeight: 800,
+      color: '#03045E',
       letterSpacing: '-0.025em',
     },
     h5: {
-      fontWeight: 700,
-      color: '#0F172A',
+      fontFamily: '"Inter", "Plus Jakarta Sans", sans-serif',
+      fontWeight: 800,
+      color: '#03045E',
       letterSpacing: '-0.02em',
     },
     h6: {
+      fontFamily: '"Inter", "Plus Jakarta Sans", sans-serif',
       fontWeight: 700,
-      color: '#0F172A',
+      color: '#03045E',
       letterSpacing: '-0.015em',
     },
     subtitle1: {
+      fontFamily: '"Inter", sans-serif',
       fontSize: '0.95rem',
-      color: '#475569',
+      fontWeight: 500,
+      color: '#42617A',
       lineHeight: 1.5,
+      letterSpacing: '-0.01em',
+    },
+    subtitle2: {
+      fontFamily: '"Inter", sans-serif',
+      fontSize: '0.875rem',
+      fontWeight: 650,
+      letterSpacing: '-0.01em',
     },
     body1: {
+      fontFamily: '"Inter", sans-serif',
       fontSize: '0.925rem',
-      color: '#1E293B',
+      color: '#03045E',
       lineHeight: 1.6,
+      letterSpacing: '-0.011em',
     },
     body2: {
+      fontFamily: '"Inter", sans-serif',
       fontSize: '0.85rem',
-      color: '#64748B',
+      color: '#42617A',
       lineHeight: 1.5,
+      letterSpacing: '-0.006em',
     },
     button: {
+      fontFamily: '"Inter", sans-serif',
       textTransform: 'none',
-      fontWeight: 600,
+      fontWeight: 650,
+      letterSpacing: '-0.01em',
     },
   },
   shape: {
@@ -90,18 +136,27 @@ const theme = createTheme({
       styleOverrides: {
         root: {
           borderRadius: 10,
-          fontWeight: 600,
+          fontWeight: 700,
           boxShadow: 'none',
           padding: '8px 18px',
           transition: 'all 0.2s ease-in-out',
           '&:hover': {
-            boxShadow: '0 4px 12px rgba(2, 132, 199, 0.15)',
+            boxShadow: '0 4px 14px rgba(0, 119, 182, 0.25)',
           },
         },
         containedPrimary: {
-          background: 'linear-gradient(135deg, #0284C7 0%, #0369A1 100%)',
+          background: 'linear-gradient(135deg, #023E8A 0%, #0077B6 100%)',
+          color: '#FFFFFF',
           '&:hover': {
-            background: 'linear-gradient(135deg, #0369A1 0%, #075985 100%)',
+            background: 'linear-gradient(135deg, #03045E 0%, #023E8A 100%)',
+          },
+        },
+        outlinedPrimary: {
+          borderColor: '#90E0EF',
+          color: '#0077B6',
+          '&:hover': {
+            borderColor: '#0077B6',
+            backgroundColor: '#CAF0F8',
           },
         },
       },
@@ -110,12 +165,12 @@ const theme = createTheme({
       styleOverrides: {
         root: {
           borderRadius: 14,
-          border: '1px solid #E2E8F0',
-          boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.04)',
+          border: '1px solid #D5EFF5',
+          boxShadow: '0 2px 8px 0 rgba(3, 4, 94, 0.04)',
           transition: 'box-shadow 0.2s ease-in-out, border-color 0.2s ease-in-out',
           '&:hover': {
-            borderColor: '#CBD5E1',
-            boxShadow: '0 8px 24px -4px rgba(15, 23, 42, 0.07)',
+            borderColor: '#90E0EF',
+            boxShadow: '0 8px 24px -4px rgba(3, 4, 94, 0.08)',
           },
         },
       },
@@ -131,23 +186,24 @@ const theme = createTheme({
       styleOverrides: {
         root: {
           borderRadius: 8,
-          fontWeight: 600,
+          fontWeight: 700,
         },
       },
     },
     MuiTableCell: {
       styleOverrides: {
         root: {
-          borderBottom: '1px solid #F1F5F9',
+          borderBottom: '1px solid #E8F6FA',
           padding: '14px 18px',
         },
         head: {
-          fontWeight: 700,
-          backgroundColor: '#F8FAFC',
-          color: '#475569',
+          fontWeight: 800,
+          backgroundColor: '#F3FAFD',
+          color: '#023E8A',
           fontSize: '0.8rem',
           letterSpacing: '0.04em',
           textTransform: 'uppercase',
+          borderBottom: '2px solid #ADE8F4',
         },
       },
     },

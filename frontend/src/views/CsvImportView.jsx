@@ -75,27 +75,27 @@ export default function CsvImportView() {
   return (
     <Box sx={{ p: 3 }}>
       <Box sx={{ mb: 3 }}>
-        <Typography variant="h5" sx={{ fontWeight: 700, color: '#0F172A' }}>
+        <Typography variant="h5" sx={{ fontWeight: 800, color: '#03045E' }}>
           CSV Patient Encounters Ingestion
         </Typography>
-        <Typography variant="body2" sx={{ color: '#64748B' }}>
+        <Typography variant="body2" sx={{ color: '#42617A' }}>
           Batch import patient admission records with schema validation and automated ML inference (PRD Section 5.4 ING-01 to ING-04)
         </Typography>
       </Box>
 
       {/* Upload Card */}
-      <Card sx={{ mb: 3.5 }}>
+      <Card sx={{ mb: 3.5, border: '1px solid #ADE8F4', borderRadius: 3 }}>
         <CardContent sx={{ p: 3 }}>
           <Box sx={{
-            border: '2px dashed #CBD5E1',
+            border: '2px dashed #ADE8F4',
             borderRadius: 3,
             p: 4,
             textAlign: 'center',
-            bgcolor: '#F8FAFC',
+            bgcolor: '#F3FAFD',
             mb: 2.5
           }}>
-            <UploadFileIcon sx={{ fontSize: 52, color: 'primary.main', mb: 1 }} />
-            <Typography variant="h6" sx={{ fontWeight: 700, mb: 0.5 }}>
+            <UploadFileIcon sx={{ fontSize: 52, color: '#0077B6', mb: 1 }} />
+            <Typography variant="h6" sx={{ fontWeight: 700, color: '#03045E', mb: 0.5 }}>
               Select Patient Encounters CSV File
             </Typography>
             <Typography variant="body2" sx={{ color: '#64748B', mb: 2 }}>

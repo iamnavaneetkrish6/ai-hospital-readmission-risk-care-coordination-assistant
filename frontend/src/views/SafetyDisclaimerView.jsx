@@ -38,10 +38,10 @@ export default function SafetyDisclaimerView() {
   return (
     <Box sx={{ p: 3 }}>
       <Box sx={{ mb: 3 }}>
-        <Typography variant="h5" sx={{ fontWeight: 700, color: '#0F172A' }}>
+        <Typography variant="h5" sx={{ fontWeight: 800, color: '#03045E' }}>
           Safety, Clinical Oversight & Responsible AI
         </Typography>
-        <Typography variant="body2" sx={{ color: '#64748B' }}>
+        <Typography variant="body2" sx={{ color: '#42617A' }}>
           Adherence to PRD Section 10 ethical clinical decision-support standards
         </Typography>
       </Box>
@@ -57,22 +57,22 @@ export default function SafetyDisclaimerView() {
 
       <Grid container spacing={3}>
         <Grid item xs={12} md={7}>
-          <Card sx={{ height: '100%' }}>
+          <Card sx={{ height: '100%', border: '1px solid #ADE8F4', borderRadius: 3 }}>
             <CardContent sx={{ p: 3 }}>
-              <Typography variant="h6" sx={{ fontWeight: 700, mb: 2, display: 'flex', alignItems: 'center', gap: 1 }}>
-                <ShieldIcon color="primary" /> Core Clinical Safety Principles
+              <Typography variant="h6" sx={{ fontWeight: 800, color: '#03045E', mb: 2, display: 'flex', alignItems: 'center', gap: 1 }}>
+                <ShieldIcon sx={{ color: '#0077B6' }} /> Core Clinical Safety Principles
               </Typography>
-              <Divider sx={{ mb: 2 }} />
+              <Divider sx={{ mb: 2, borderColor: '#ADE8F4' }} />
 
               <List disablePadding>
                 {principles.map((p, idx) => (
                   <ListItem key={idx} alignItems="flex-start" sx={{ px: 0, py: 1.5 }}>
                     <ListItemIcon sx={{ minWidth: 32, mt: 0.5 }}>
-                      <CheckCircleIcon sx={{ color: 'primary.main', fontSize: 20 }} />
+                      <CheckCircleIcon sx={{ color: '#0077B6', fontSize: 20 }} />
                     </ListItemIcon>
                     <ListItemText
-                      primary={<Typography variant="body2" sx={{ fontWeight: 700 }}>{p.title}</Typography>}
-                      secondary={<Typography variant="caption" sx={{ color: '#475569', mt: 0.3, display: 'block' }}>{p.desc}</Typography>}
+                      primary={<Typography variant="body2" sx={{ fontWeight: 700, color: '#03045E' }}>{p.title}</Typography>}
+                      secondary={<Typography variant="caption" sx={{ color: '#42617A', mt: 0.3, display: 'block' }}>{p.desc}</Typography>}
                     />
                   </ListItem>
                 ))}
@@ -82,19 +82,19 @@ export default function SafetyDisclaimerView() {
         </Grid>
 
         <Grid item xs={12} md={5}>
-          <Card sx={{ height: '100%' }}>
+          <Card sx={{ height: '100%', border: '1px solid #ADE8F4', borderRadius: 3 }}>
             <CardContent sx={{ p: 3 }}>
-              <Typography variant="h6" sx={{ fontWeight: 700, mb: 2 }}>
+              <Typography variant="h6" sx={{ fontWeight: 800, color: '#03045E', mb: 2 }}>
                 Model Performance & Safeguards
               </Typography>
-              <Divider sx={{ mb: 2 }} />
+              <Divider sx={{ mb: 2, borderColor: '#ADE8F4' }} />
 
               <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                <Box sx={{ bgcolor: '#F8FAFC', p: 2, borderRadius: 2, border: '1px solid #E2E8F0' }}>
-                  <Typography variant="overline" sx={{ fontWeight: 700, color: '#64748B' }}>
+                <Box sx={{ bgcolor: '#F3FAFD', p: 2, borderRadius: 2, border: '1px solid #ADE8F4' }}>
+                  <Typography variant="overline" sx={{ fontWeight: 800, color: '#023E8A' }}>
                     DATA LEAKAGE PREVENTION
                   </Typography>
-                  <Typography variant="body2" sx={{ fontSize: '0.85rem', mt: 0.5 }}>
+                  <Typography variant="body2" sx={{ fontSize: '0.85rem', mt: 0.5, color: '#03045E' }}>
                     Training and test splits are grouped by <code>patient_nbr</code> so multiple encounters from the same patient never leak between train and validation folds.
                   </Typography>
                 </Box>

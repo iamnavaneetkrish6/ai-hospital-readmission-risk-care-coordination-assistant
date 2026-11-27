@@ -74,7 +74,7 @@ export default function LoginView() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        bgcolor: '#F8FAFC',
+        bgcolor: '#F3FAFD',
         p: { xs: 2, md: 4 },
       }}
     >
@@ -82,20 +82,20 @@ export default function LoginView() {
         sx={{
           maxWidth: 960,
           width: '100%',
-          boxShadow: '0 25px 50px -12px rgba(15, 23, 42, 0.12)',
+          boxShadow: '0 25px 50px -12px rgba(3, 4, 94, 0.12)',
           borderRadius: 4,
           overflow: 'hidden',
-          border: '1px solid #E2E8F0',
+          border: '1px solid #ADE8F4',
         }}
       >
         <Grid container>
-          {/* Left Hero Panel (Healthray Style) */}
+          {/* Left Hero Panel (Healthray Style with Coolors Palette) */}
           <Grid
             item
             xs={12}
             md={5.5}
             sx={{
-              background: 'linear-gradient(145deg, #0284C7 0%, #0369A1 50%, #0F172A 100%)',
+              background: 'linear-gradient(145deg, #03045E 0%, #023E8A 55%, #0077B6 100%)',
               color: 'white',
               p: { xs: 3, md: 4.5 },
               display: 'flex',
@@ -114,7 +114,7 @@ export default function LoginView() {
                 width: 200,
                 height: 200,
                 borderRadius: '50%',
-                background: 'rgba(56, 189, 248, 0.25)',
+                background: 'rgba(0, 180, 216, 0.25)',
                 filter: 'blur(40px)',
               }}
             />
@@ -124,21 +124,21 @@ export default function LoginView() {
                 <Box
                   sx={{
                     bgcolor: 'white',
-                    color: '#0284C7',
+                    color: '#0077B6',
                     p: 1.2,
                     borderRadius: 2.5,
                     display: 'flex',
                     alignItems: 'center',
-                    boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
+                    boxShadow: '0 4px 12px rgba(3, 4, 94, 0.2)',
                   }}
                 >
                   <LocalHospitalIcon fontSize="medium" />
                 </Box>
                 <Box>
                   <Typography variant="h5" sx={{ fontWeight: 800, color: 'white', letterSpacing: '-0.02em' }}>
-                    Health<span style={{ color: '#38BDF8' }}>Ray</span> AI
+                    Health<span style={{ color: '#00B4D8' }}>Ray</span> AI
                   </Typography>
-                  <Typography variant="caption" sx={{ color: '#BAE6FD', fontWeight: 600 }}>
+                  <Typography variant="caption" sx={{ color: '#CAF0F8', fontWeight: 600 }}>
                     Hospital Management & Care Assistant
                   </Typography>
                 </Box>
@@ -147,41 +147,41 @@ export default function LoginView() {
               <Typography variant="h6" sx={{ fontWeight: 800, color: '#FFFFFF', mb: 1.5, lineHeight: 1.3 }}>
                 Intelligent Hospital Readmission Risk & Care Transition Suite
               </Typography>
-              <Typography variant="body2" sx={{ color: '#E0F2FE', mb: 3.5, lineHeight: 1.6 }}>
+              <Typography variant="body2" sx={{ color: '#CAF0F8', mb: 3.5, lineHeight: 1.6 }}>
                 Empowering attending clinicians and care transition teams with calibrated decision intelligence and automated patient follow-ups.
               </Typography>
 
               {/* Feature Highlights */}
               <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.8 }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                  <CheckCircleOutlineIcon sx={{ color: '#38BDF8', fontSize: 20 }} />
-                  <Typography variant="caption" sx={{ color: '#F0F9FF', fontWeight: 600, fontSize: '0.8rem' }}>
+                  <CheckCircleOutlineIcon sx={{ color: '#48CAE4', fontSize: 20 }} />
+                  <Typography variant="caption" sx={{ color: '#F3FAFD', fontWeight: 600, fontSize: '0.8rem' }}>
                     Calibrated ML Model (v1.0 Sigmoid Risk Scoring)
                   </Typography>
                 </Box>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                  <VerifiedUserIcon sx={{ color: '#38BDF8', fontSize: 20 }} />
-                  <Typography variant="caption" sx={{ color: '#F0F9FF', fontWeight: 600, fontSize: '0.8rem' }}>
+                  <VerifiedUserIcon sx={{ color: '#48CAE4', fontSize: 20 }} />
+                  <Typography variant="caption" sx={{ color: '#F3FAFD', fontWeight: 600, fontSize: '0.8rem' }}>
                     Human-in-the-Loop Clinician Authorization Gateway
                   </Typography>
                 </Box>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                  <LanguageIcon sx={{ color: '#38BDF8', fontSize: 20 }} />
-                  <Typography variant="caption" sx={{ color: '#F0F9FF', fontWeight: 600, fontSize: '0.8rem' }}>
+                  <LanguageIcon sx={{ color: '#48CAE4', fontSize: 20 }} />
+                  <Typography variant="caption" sx={{ color: '#F3FAFD', fontWeight: 600, fontSize: '0.8rem' }}>
                     Bilingual Discharge Summaries (English & తెలుగు)
                   </Typography>
                 </Box>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                  <TrendingUpIcon sx={{ color: '#38BDF8', fontSize: 20 }} />
-                  <Typography variant="caption" sx={{ color: '#F0F9FF', fontWeight: 600, fontSize: '0.8rem' }}>
+                  <TrendingUpIcon sx={{ color: '#48CAE4', fontSize: 20 }} />
+                  <Typography variant="caption" sx={{ color: '#F3FAFD', fontWeight: 600, fontSize: '0.8rem' }}>
                     Hospital Bed-Capacity & $14,200 Penalty Avoidance
                   </Typography>
                 </Box>
               </Box>
             </Box>
 
-            <Box sx={{ mt: 4, pt: 3, borderTop: '1px solid rgba(255,255,255,0.15)' }}>
-              <Typography variant="caption" sx={{ color: '#BAE6FD', display: 'block', fontWeight: 600 }}>
+            <Box sx={{ mt: 4, pt: 3, borderTop: '1px solid rgba(202, 240, 248, 0.25)' }}>
+              <Typography variant="caption" sx={{ color: '#ADE8F4', display: 'block', fontWeight: 600 }}>
                 Enterprise Clinical Grade • Multi-Departmental RBAC
               </Typography>
             </Box>
@@ -190,10 +190,10 @@ export default function LoginView() {
           {/* Right Form Panel */}
           <Grid item xs={12} md={6.5}>
             <CardContent sx={{ p: { xs: 3, md: 4.5 } }}>
-              <Typography variant="h5" sx={{ fontWeight: 800, color: '#0F172A', mb: 0.5 }}>
+              <Typography variant="h5" sx={{ fontWeight: 800, color: '#03045E', mb: 0.5 }}>
                 Sign In to Clinical Portal
               </Typography>
-              <Typography variant="body2" sx={{ color: '#64748B', mb: 3 }}>
+              <Typography variant="body2" sx={{ color: '#42617A', mb: 3 }}>
                 Enter your hospital credentials or select a verified role persona
               </Typography>
 
@@ -214,7 +214,7 @@ export default function LoginView() {
                   InputProps={{
                     startAdornment: (
                       <InputAdornment position="start">
-                        <PersonOutlineIcon sx={{ color: '#0284C7' }} fontSize="small" />
+                        <PersonOutlineIcon sx={{ color: '#0077B6' }} fontSize="small" />
                       </InputAdornment>
                     ),
                   }}
@@ -232,7 +232,7 @@ export default function LoginView() {
                   InputProps={{
                     startAdornment: (
                       <InputAdornment position="start">
-                        <LockOutlinedIcon sx={{ color: '#0284C7' }} fontSize="small" />
+                        <LockOutlinedIcon sx={{ color: '#0077B6' }} fontSize="small" />
                       </InputAdornment>
                     ),
                     endAdornment: (
@@ -264,8 +264,11 @@ export default function LoginView() {
                     textTransform: 'none',
                     fontSize: '0.95rem',
                     borderRadius: 2.5,
-                    background: 'linear-gradient(135deg, #0284C7 0%, #0369A1 100%)',
-                    boxShadow: '0 4px 15px rgba(2, 132, 199, 0.3)',
+                    background: 'linear-gradient(135deg, #023E8A 0%, #0077B6 100%)',
+                    boxShadow: '0 4px 15px rgba(0, 119, 182, 0.3)',
+                    '&:hover': {
+                      background: 'linear-gradient(135deg, #03045E 0%, #023E8A 100%)',
+                    },
                   }}
                 >
                   {loading ? <CircularProgress size={24} color="inherit" /> : 'Sign In to Workspace'}
@@ -273,7 +276,7 @@ export default function LoginView() {
               </form>
 
               <Divider sx={{ my: 2.5 }}>
-                <Typography variant="caption" sx={{ color: '#94A3B8', fontWeight: 700, letterSpacing: '0.04em' }}>
+                <Typography variant="caption" sx={{ color: '#42617A', fontWeight: 700, letterSpacing: '0.04em' }}>
                   INSTANT ROLE DEMO ACCESS
                 </Typography>
               </Divider>
@@ -297,23 +300,24 @@ export default function LoginView() {
                         py: 1,
                         px: 1.5,
                         borderRadius: 2.5,
-                        borderColor: '#E2E8F0',
+                        borderColor: '#ADE8F4',
+                        bgcolor: '#FFFFFF',
                         textAlign: 'left',
-                        color: '#1E293B',
+                        color: '#03045E',
                         transition: 'all 0.15s ease-in-out',
                         '&:hover': {
-                          borderColor: demo.badgeColor,
-                          bgcolor: `${demo.badgeColor}0A`,
+                          borderColor: '#0077B6',
+                          bgcolor: '#CAF0F8',
                           transform: 'translateX(3px)',
                         },
                       }}
                     >
                       <Box sx={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center' }}>
                         <Box>
-                          <Typography variant="body2" sx={{ fontWeight: 800, color: '#0F172A', lineHeight: 1.2 }}>
+                          <Typography variant="body2" sx={{ fontWeight: 800, color: '#03045E', lineHeight: 1.2 }}>
                             {demo.fullName}
                           </Typography>
-                          <Typography variant="caption" sx={{ color: '#64748B' }}>
+                          <Typography variant="caption" sx={{ color: '#42617A' }}>
                             {demo.title} • {demo.department}
                           </Typography>
                         </Box>
@@ -323,9 +327,9 @@ export default function LoginView() {
                           sx={{
                             fontWeight: 800,
                             fontSize: '0.65rem',
-                            bgcolor: `${demo.badgeColor}15`,
-                            color: demo.badgeColor,
-                            border: `1px solid ${demo.badgeColor}30`,
+                            bgcolor: '#CAF0F8',
+                            color: '#023E8A',
+                            border: '1px solid #ADE8F4',
                           }}
                         />
                       </Box>

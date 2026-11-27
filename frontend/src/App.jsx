@@ -27,7 +27,7 @@ function AppLayout({ children }) {
       <Header />
       <Box sx={{ display: 'flex', flexGrow: 1 }}>
         <Sidebar />
-        <Box component="main" sx={{ flexGrow: 1, bgcolor: '#F8FAFC', minHeight: 'calc(100vh - 64px)' }}>
+        <Box component="main" sx={{ flexGrow: 1, bgcolor: '#F3FAFD', minHeight: 'calc(100vh - 64px)' }}>
           {children}
         </Box>
       </Box>

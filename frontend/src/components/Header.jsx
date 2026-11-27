@@ -45,21 +45,21 @@ export default function Header() {
         >
           <Box
             sx={{
-              background: 'linear-gradient(135deg, #0284C7 0%, #0369A1 100%)',
+              background: 'linear-gradient(135deg, #03045E 0%, #023E8A 50%, #0077B6 100%)',
               color: 'white',
               p: 1,
               borderRadius: 2.2,
               display: 'flex',
               alignItems: 'center',
-              boxShadow: '0 4px 12px rgba(2, 132, 199, 0.25)',
+              boxShadow: '0 4px 12px rgba(2, 62, 138, 0.3)',
             }}
           >
             <LocalHospitalIcon fontSize="medium" />
           </Box>
           <Box>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8 }}>
-              <Typography variant="h6" sx={{ color: '#0F172A', fontWeight: 800, lineHeight: 1.1, fontSize: '1.05rem' }}>
-                Health<span style={{ color: '#0284C7' }}>Ray</span>
+              <Typography variant="h6" sx={{ color: '#03045E', fontWeight: 800, lineHeight: 1.1, fontSize: '1.05rem' }}>
+                Health<span style={{ color: '#0096C7' }}>Ray</span>
               </Typography>
               <Chip
                 label="HIMS ASSISTANT"
@@ -68,39 +68,14 @@ export default function Header() {
                   height: 18,
                   fontSize: '0.62rem',
                   fontWeight: 800,
-                  bgcolor: 'rgba(2, 132, 199, 0.1)',
-                  color: '#0284C7',
-                  border: '1px solid rgba(2, 132, 199, 0.2)',
+                  bgcolor: '#CAF0F8',
+                  color: '#0077B6',
+                  border: '1px solid #ADE8F4',
                 }}
               />
             </Box>
-            <Typography variant="caption" sx={{ color: '#64748B', fontWeight: 600, fontSize: '0.72rem' }}>
+            <Typography variant="caption" sx={{ color: '#42617A', fontWeight: 600, fontSize: '0.72rem' }}>
               Hospital Readmission Risk & Care Coordination
-            </Typography>
-          </Box>
-        </Box>
-
-        {/* Center: Live Hospital Facility & System Indicator */}
-        <Box
-          sx={{
-            display: { xs: 'none', lg: 'flex' },
-            alignItems: 'center',
-            gap: 1.2,
-            bgcolor: '#F8FAFC',
-            py: 0.7,
-            px: 2,
-            borderRadius: 3,
-            border: '1px solid #E2E8F0',
-          }}
-        >
-          <DomainIcon sx={{ fontSize: 18, color: '#0284C7' }} />
-          <Typography variant="caption" sx={{ fontWeight: 700, color: '#334155', fontSize: '0.78rem' }}>
-            Apollo Health City • Inpatient Transition Unit
-          </Typography>
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, ml: 1 }}>
-            <FiberManualRecordIcon sx={{ fontSize: 9, color: '#10B981' }} />
-            <Typography variant="caption" sx={{ color: '#15803D', fontWeight: 700, fontSize: '0.7rem' }}>
-              ML Calibrated
             </Typography>
           </Box>
         </Box>

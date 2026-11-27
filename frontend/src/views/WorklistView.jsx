@@ -140,8 +140,8 @@ export default function WorklistView() {
           bgcolor: '#FFFFFF',
           p: { xs: 2.5, md: 3 },
           borderRadius: 3.5,
-          border: '1px solid #E2E8F0',
-          boxShadow: '0 4px 20px -2px rgba(15, 23, 42, 0.04)',
+          border: '1px solid #ADE8F4',
+          boxShadow: '0 4px 20px -2px rgba(3, 4, 94, 0.04)',
           mb: 3.5,
           display: 'flex',
           flexDirection: { xs: 'column', md: 'row' },
@@ -152,16 +152,16 @@ export default function WorklistView() {
       >
         <Box>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 0.5 }}>
-            <Typography variant="h5" sx={{ fontWeight: 800, color: '#0F172A', letterSpacing: '-0.02em' }}>
+            <Typography variant="h5" sx={{ fontWeight: 800, color: '#03045E', letterSpacing: '-0.02em' }}>
               Care Coordinator Worklist
             </Typography>
             <Chip
               label={`${tasks.length} Assigned Tasks`}
               size="small"
-              sx={{ fontWeight: 800, fontSize: '0.7rem', bgcolor: 'rgba(2, 132, 199, 0.1)', color: '#0284C7' }}
+              sx={{ fontWeight: 800, fontSize: '0.7rem', bgcolor: '#CAF0F8', color: '#0077B6', border: '1px solid #ADE8F4' }}
             />
           </Box>
-          <Typography variant="body2" sx={{ color: '#64748B' }}>
+          <Typography variant="body2" sx={{ color: '#42617A' }}>
             Actionable post-discharge transition outreach authorized by attending clinicians
           </Typography>
         </Box>
@@ -176,8 +176,11 @@ export default function WorklistView() {
             sx={{
               fontWeight: 700,
               borderRadius: 2.5,
-              background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
-              boxShadow: '0 4px 12px rgba(16, 185, 129, 0.2)',
+              background: 'linear-gradient(135deg, #023E8A 0%, #0077B6 100%)',
+              boxShadow: '0 4px 12px rgba(0, 119, 182, 0.25)',
+              '&:hover': {
+                background: 'linear-gradient(135deg, #03045E 0%, #023E8A 100%)',
+              },
             }}
           >
             {triggeringReminders ? 'Dispatching...' : 'Trigger Reminders (SMS/WhatsApp)'}
@@ -188,8 +191,8 @@ export default function WorklistView() {
             sx={{
               p: 0.5,
               borderRadius: 2.5,
-              border: '1px solid #E2E8F0',
-              bgcolor: '#F8FAFC',
+              border: '1px solid #ADE8F4',
+              bgcolor: '#F3FAFD',
               display: 'flex',
               gap: 0.5,
             }}
@@ -206,10 +209,10 @@ export default function WorklistView() {
                   fontSize: '0.78rem',
                   fontWeight: 700,
                   bgcolor: filterStatus === s ? '#FFFFFF' : 'transparent',
-                  color: filterStatus === s ? '#0284C7' : '#64748B',
-                  boxShadow: filterStatus === s ? '0 1px 3px rgba(0,0,0,0.06)' : 'none',
+                  color: filterStatus === s ? '#0077B6' : '#42617A',
+                  boxShadow: filterStatus === s ? '0 1px 3px rgba(3, 4, 94, 0.08)' : 'none',
                   '&:hover': {
-                    bgcolor: filterStatus === s ? '#FFFFFF' : '#F1F5F9',
+                    bgcolor: filterStatus === s ? '#FFFFFF' : '#CAF0F8',
                   },
                 }}
               >
@@ -229,31 +232,31 @@ export default function WorklistView() {
       {loading ? (
         <LinearProgress />
       ) : tasks.length === 0 ? (
-        <Card sx={{ p: 5, textAlign: 'center' }}>
-          <CheckCircleIcon sx={{ fontSize: 48, color: '#2E7D32', mb: 1.5 }} />
-          <Typography variant="h6" sx={{ fontWeight: 700 }}>
+        <Card sx={{ p: 5, textAlign: 'center', border: '1px solid #ADE8F4', borderRadius: 3 }}>
+          <CheckCircleIcon sx={{ fontSize: 48, color: '#0077B6', mb: 1.5 }} />
+          <Typography variant="h6" sx={{ fontWeight: 700, color: '#03045E' }}>
             No Tasks in Selected Filter
           </Typography>
-          <Typography variant="body2" sx={{ color: '#64748B' }}>
+          <Typography variant="body2" sx={{ color: '#42617A' }}>
             Approve recommendations in the Clinician Review Queue to populate actionable coordination tasks.
           </Typography>
         </Card>
       ) : (
-        <TableContainer component={Card}>
+        <TableContainer component={Card} sx={{ borderRadius: 3, border: '1px solid #ADE8F4' }}>
           <Table>
-            <TableHead sx={{ bgcolor: '#F8FAFC' }}>
+            <TableHead sx={{ bgcolor: '#F3FAFD' }}>
               <TableRow>
-                <TableCell sx={{ fontWeight: 700 }}>Priority</TableCell>
-                <TableCell sx={{ fontWeight: 700 }}>Patient Details</TableCell>
-                <TableCell sx={{ fontWeight: 700 }}>Care Task & Rationale</TableCell>
-                <TableCell sx={{ fontWeight: 700 }}>Due Date & Status</TableCell>
-                <TableCell sx={{ fontWeight: 700 }}>Last Attempt</TableCell>
-                <TableCell sx={{ fontWeight: 700 }} align="right">Action</TableCell>
+                <TableCell sx={{ fontWeight: 700, color: '#023E8A' }}>Priority</TableCell>
+                <TableCell sx={{ fontWeight: 700, color: '#023E8A' }}>Patient Details</TableCell>
+                <TableCell sx={{ fontWeight: 700, color: '#023E8A' }}>Care Task & Rationale</TableCell>
+                <TableCell sx={{ fontWeight: 700, color: '#023E8A' }}>Due Date & Status</TableCell>
+                <TableCell sx={{ fontWeight: 700, color: '#023E8A' }}>Last Attempt</TableCell>
+                <TableCell sx={{ fontWeight: 700, color: '#023E8A' }} align="right">Action</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
               {tasks.map((task) => (
-                <TableRow key={task.taskId} hover sx={{ '&:hover': { bgcolor: '#F8FAFC' } }}>
+                <TableRow key={task.taskId} hover sx={{ '&:hover': { bgcolor: '#F3FAFD' } }}>
                   <TableCell>
                     <Chip
                       label={task.priority}
@@ -261,9 +264,9 @@ export default function WorklistView() {
                       sx={{
                         fontWeight: 800,
                         fontSize: '0.72rem',
-                        bgcolor: task.priority === 'HIGH' ? '#FEE2E2' : '#F1F5F9',
-                        color: task.priority === 'HIGH' ? '#DC2626' : '#64748B',
-                        border: task.priority === 'HIGH' ? '1px solid #FECACA' : '1px solid #E2E8F0',
+                        bgcolor: task.priority === 'HIGH' ? '#FEE2E2' : '#CAF0F8',
+                        color: task.priority === 'HIGH' ? '#DC2626' : '#023E8A',
+                        border: task.priority === 'HIGH' ? '1px solid #FECACA' : '1px solid #ADE8F4',
                       }}
                     />
                   </TableCell>
@@ -271,8 +274,8 @@ export default function WorklistView() {
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
                       <Avatar
                         sx={{
-                          bgcolor: 'rgba(2, 132, 199, 0.1)',
-                          color: '#0284C7',
+                          bgcolor: '#CAF0F8',
+                          color: '#0077B6',
                           width: 38,
                           height: 38,
                           fontSize: '0.8rem',
@@ -282,26 +285,26 @@ export default function WorklistView() {
                         P{task.patientNbr?.slice(-2) || '01'}
                       </Avatar>
                       <Box>
-                        <Typography variant="body2" sx={{ fontWeight: 700, color: '#0F172A' }}>
+                        <Typography variant="body2" sx={{ fontWeight: 700, color: '#03045E' }}>
                           Patient #{task.patientNbr}
                         </Typography>
-                        <Typography variant="caption" sx={{ color: '#64748B', display: 'block' }}>
+                        <Typography variant="caption" sx={{ color: '#42617A', display: 'block' }}>
                           {task.patientGender}, {task.patientAge}
                         </Typography>
-                        <Typography variant="caption" sx={{ color: '#0284C7', fontWeight: 600 }}>
+                        <Typography variant="caption" sx={{ color: '#0077B6', fontWeight: 600 }}>
                           {task.contactPhone || 'Phone unavailable'}
                         </Typography>
                       </Box>
                     </Box>
                   </TableCell>
                   <TableCell sx={{ maxWidth: 320 }}>
-                    <Typography variant="body2" sx={{ fontWeight: 700, color: '#0F172A' }}>
+                    <Typography variant="body2" sx={{ fontWeight: 700, color: '#03045E' }}>
                       {task.title}
                     </Typography>
-                    <Typography variant="caption" sx={{ color: '#64748B', display: 'block', mt: 0.5, lineHeight: 1.4 }}>
+                    <Typography variant="caption" sx={{ color: '#42617A', display: 'block', mt: 0.5, lineHeight: 1.4 }}>
                       {task.description}
                     </Typography>
-                    <Typography variant="caption" sx={{ color: '#0F766E', fontWeight: 600, display: 'block', mt: 0.4 }}>
+                    <Typography variant="caption" sx={{ color: '#0077B6', fontWeight: 600, display: 'block', mt: 0.4 }}>
                       ✓ Authorized by {task.reviewerName}
                     </Typography>
                   </TableCell>
@@ -323,15 +326,15 @@ export default function WorklistView() {
                         />
                       )}
                     </Box>
-                    <Typography variant="caption" sx={{ color: '#64748B', display: 'block' }}>
+                    <Typography variant="caption" sx={{ color: '#42617A', display: 'block' }}>
                       Due: <strong>{task.dueDate || 'Standard'}</strong>
                     </Typography>
                   </TableCell>
                   <TableCell>
-                    <Typography variant="body2" sx={{ fontSize: '0.82rem', fontWeight: 600, color: '#334155' }}>
+                    <Typography variant="body2" sx={{ fontSize: '0.82rem', fontWeight: 600, color: '#03045E' }}>
                       {task.lastContactOutcome.replace(/_/g, ' ')}
                     </Typography>
-                    <Typography variant="caption" sx={{ color: '#94A3B8' }}>
+                    <Typography variant="caption" sx={{ color: '#42617A' }}>
                       {task.history && task.history.length > 0 ? `${task.history.length} attempt(s)` : 'No calls yet'}
                     </Typography>
                   </TableCell>
@@ -346,9 +349,10 @@ export default function WorklistView() {
                           textTransform: 'none',
                           fontWeight: 700,
                           borderRadius: 2,
-                          borderColor: '#CBD5E1',
-                          color: '#475569',
-                          '&:hover': { borderColor: '#0284C7', color: '#0284C7' },
+                          borderColor: '#ADE8F4',
+                          color: '#023E8A',
+                          bgcolor: '#FFFFFF',
+                          '&:hover': { borderColor: '#0077B6', bgcolor: '#CAF0F8' },
                         }}
                       >
                         Discharge (EN/తెలుగు)
@@ -362,6 +366,8 @@ export default function WorklistView() {
                           textTransform: 'none',
                           fontWeight: 700,
                           borderRadius: 2,
+                          background: 'linear-gradient(135deg, #023E8A 0%, #0077B6 100%)',
+                          boxShadow: '0 2px 8px rgba(0, 119, 182, 0.25)',
                         }}
                       >
                         Log Contact

@@ -114,8 +114,8 @@ export default function ReviewQueueView() {
           bgcolor: '#FFFFFF',
           p: { xs: 2.5, md: 3 },
           borderRadius: 3.5,
-          border: '1px solid #E2E8F0',
-          boxShadow: '0 4px 20px -2px rgba(15, 23, 42, 0.04)',
+          border: '1px solid #ADE8F4',
+          boxShadow: '0 4px 20px -2px rgba(3, 4, 94, 0.04)',
           mb: 3.5,
           display: 'flex',
           flexDirection: { xs: 'column', md: 'row' },
@@ -126,7 +126,7 @@ export default function ReviewQueueView() {
       >
         <Box>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 0.5 }}>
-            <Typography variant="h5" sx={{ fontWeight: 800, color: '#0F172A', letterSpacing: '-0.02em' }}>
+            <Typography variant="h5" sx={{ fontWeight: 800, color: '#03045E', letterSpacing: '-0.02em' }}>
               Clinician Review & Decision Gateway
             </Typography>
             <Chip
@@ -135,15 +135,20 @@ export default function ReviewQueueView() {
               sx={{ fontWeight: 800, fontSize: '0.7rem', bgcolor: '#FEE2E2', color: '#DC2626', border: '1px solid #FECACA' }}
             />
           </Box>
-          <Typography variant="body2" sx={{ color: '#64748B' }}>
+          <Typography variant="body2" sx={{ color: '#42617A' }}>
             High & Medium risk encounters requiring attending physician evaluation and task authorization
           </Typography>
         </Box>
 
         <Chip
           label={isClinician ? `Authorized Clinician: ${currentUser.fullName}` : `Read-Only: ${currentUser.role}`}
-          color={isClinician ? 'primary' : 'default'}
-          sx={{ fontWeight: 700, borderRadius: 2 }}
+          sx={{
+            fontWeight: 700,
+            borderRadius: 2,
+            bgcolor: isClinician ? '#CAF0F8' : '#F1F5F9',
+            color: isClinician ? '#023E8A' : '#42617A',
+            border: isClinician ? '1px solid #ADE8F4' : '1px solid #E2E8F0',
+          }}
         />
       </Box>
 
@@ -162,48 +167,52 @@ export default function ReviewQueueView() {
       {loading ? (
         <LinearProgress />
       ) : encounters.length === 0 ? (
-        <Card sx={{ p: 5, textAlign: 'center' }}>
-          <CheckCircleIcon sx={{ fontSize: 48, color: '#2E7D32', mb: 1.5 }} />
-          <Typography variant="h6" sx={{ fontWeight: 700 }}>
+        <Card sx={{ p: 5, textAlign: 'center', border: '1px solid #ADE8F4', borderRadius: 3 }}>
+          <CheckCircleIcon sx={{ fontSize: 48, color: '#0077B6', mb: 1.5 }} />
+          <Typography variant="h6" sx={{ fontWeight: 700, color: '#03045E' }}>
             No Pending Reviews in Queue
           </Typography>
-          <Typography variant="body2" sx={{ color: '#64748B' }}>
+          <Typography variant="body2" sx={{ color: '#42617A' }}>
             All assessed hospital encounters have been reviewed by a clinician.
           </Typography>
         </Card>
       ) : (
-        <TableContainer component={Card}>
+        <TableContainer component={Card} sx={{ borderRadius: 3, border: '1px solid #ADE8F4' }}>
           <Table>
-            <TableHead sx={{ bgcolor: '#F8FAFC' }}>
+            <TableHead sx={{ bgcolor: '#F3FAFD' }}>
               <TableRow>
-                <TableCell sx={{ fontWeight: 700 }}>Patient Nbr</TableCell>
-                <TableCell sx={{ fontWeight: 700 }}>Demographics</TableCell>
-                <TableCell sx={{ fontWeight: 700 }}>Primary Diagnosis</TableCell>
-                <TableCell sx={{ fontWeight: 700 }}>Clinical Utilization</TableCell>
-                <TableCell sx={{ fontWeight: 700 }}>Model Risk Estimate</TableCell>
-                <TableCell sx={{ fontWeight: 700 }} align="right">Action</TableCell>
+                <TableCell sx={{ fontWeight: 700, color: '#023E8A' }}>Patient Nbr</TableCell>
+                <TableCell sx={{ fontWeight: 700, color: '#023E8A' }}>Demographics</TableCell>
+                <TableCell sx={{ fontWeight: 700, color: '#023E8A' }}>Primary Diagnosis</TableCell>
+                <TableCell sx={{ fontWeight: 700, color: '#023E8A' }}>Clinical Utilization</TableCell>
+                <TableCell sx={{ fontWeight: 700, color: '#023E8A' }}>Model Risk Estimate</TableCell>
+                <TableCell sx={{ fontWeight: 700, color: '#023E8A' }} align="right">Action</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
               {encounters.map((enc) => (
-                <TableRow key={enc.encounterId} hover>
-                  <TableCell sx={{ fontWeight: 600 }}>
+                <TableRow key={enc.encounterId} hover sx={{ '&:hover': { bgcolor: '#F3FAFD' } }}>
+                  <TableCell sx={{ fontWeight: 700, color: '#03045E' }}>
                     #{enc.patientNbr}
-                    <Typography variant="caption" sx={{ display: 'block', color: '#64748B' }}>
+                    <Typography variant="caption" sx={{ display: 'block', color: '#42617A' }}>
                       {enc.encounterNbr}
                     </Typography>
                   </TableCell>
-                  <TableCell>
+                  <TableCell sx={{ color: '#42617A', fontWeight: 600 }}>
                     {enc.gender}, {enc.ageBracket}
                   </TableCell>
                   <TableCell>
-                    <Chip label={enc.primaryDiagnosisGroup || 'Other'} size="small" variant="outlined" />
+                    <Chip
+                      label={enc.primaryDiagnosisGroup || 'Other'}
+                      size="small"
+                      sx={{ bgcolor: '#CAF0F8', color: '#023E8A', fontWeight: 600, border: '1px solid #ADE8F4' }}
+                    />
                   </TableCell>
                   <TableCell>
-                    <Typography variant="body2" sx={{ fontSize: '0.85rem' }}>
+                    <Typography variant="body2" sx={{ fontSize: '0.85rem', color: '#03045E' }}>
                       LOS: <strong>{enc.timeInHospital} days</strong> | Meds: <strong>{enc.numMedications}</strong>
                     </Typography>
-                    <Typography variant="caption" sx={{ color: '#64748B' }}>
+                    <Typography variant="caption" sx={{ color: '#42617A' }}>
                       Prior Inpatient: {enc.numberInpatient || 0}
                     </Typography>
                   </TableCell>
@@ -221,6 +230,12 @@ export default function ReviewQueueView() {
                       startIcon={<RateReviewIcon />}
                       onClick={() => openReviewModal(enc)}
                       disabled={!isClinician}
+                      sx={{
+                        fontWeight: 700,
+                        borderRadius: 2,
+                        background: 'linear-gradient(135deg, #023E8A 0%, #0077B6 100%)',
+                        boxShadow: '0 2px 8px rgba(0, 119, 182, 0.25)',
+                      }}
                     >
                       Review
                     </Button>
