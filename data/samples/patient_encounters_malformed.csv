@@ -1,0 +1,6 @@
+encounter_id,patient_nbr,gender,age,admission_type_id,discharge_disposition_id,admission_source_id,time_in_hospital,num_lab_procedures,num_procedures,num_medications,number_outpatient,number_emergency,number_inpatient,diag_1,number_diagnoses,diabetesMed,change
+28236,89869032,Female,[40-50),1,1,7,9,47,2,17,0,0,0,250.7,9,Yes,No
+250872,41606064,Male,[20-30),2,1,2,INVALID_NUMBER,53,0,20,0,0,0,277,6,Yes,Ch
+325866,98427861,Female,[70-80),3,1,2,3,33,1,8,0,0,0,174,5,Yes,No
+326028,112002975,Female,,1,1,7,4,33,0,12,0,0,0,486,3,Yes,Ch
+419304,99715041,Male,[40-50),2,1,2,7,36,2,9,0,0,0,511,5,Yes,No
