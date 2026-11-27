@@ -34,13 +34,6 @@ export default function Header() {
               AI Clinical Decision Support & Care Coordination
             </Typography>
           </Box>
-          <Chip
-            label="12-Hour Hackathon Prototype"
-            size="small"
-            color="primary"
-            variant="outlined"
-            sx={{ ml: 2, fontWeight: 600, fontSize: '0.72rem' }}
-          />
         </Box>
 
         {/* Right side: Role persona switcher */}

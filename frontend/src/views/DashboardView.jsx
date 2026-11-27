@@ -90,7 +90,7 @@ export default function DashboardView() {
           CLINICAL DECISION SUPPORT NOTICE (PRD SECTION 10):
         </Typography>
         <Typography variant="caption">
-          Risk estimates and suggested interventions are decision-support prototypes derived from historical UCI Diabetes data.
+          Risk estimates and suggested interventions are clinical decision-support estimates derived from historical UCI Diabetes data.
           They are not clinical diagnoses or medical orders. <strong>Care tasks are generated exclusively upon authorized clinician approval.</strong>
         </Typography>
       </Alert>

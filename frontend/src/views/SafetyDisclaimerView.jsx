@@ -30,7 +30,7 @@ export default function SafetyDisclaimerView() {
       desc: 'The assistant never independently orders medications, modifies dosage schedules, or initiates pharmacological changes.'
     },
     {
-      title: 'Prototype Scope & De-identified Data',
+      title: 'Clinical Scope & De-identified Data',
       desc: 'Trained on historical de-identified records (UCI Diabetes 130-US Hospitals 1999-2008). Not certified for live clinical electronic health record deployment.'
     }
   ];
@@ -48,10 +48,10 @@ export default function SafetyDisclaimerView() {
 
       <Alert severity="warning" sx={{ mb: 3.5, borderRadius: 2 }}>
         <Typography variant="body2" sx={{ fontWeight: 700 }}>
-          HACKATHON MVP PROTOTYPE DISCLAIMER
+          CLINICAL DECISION SUPPORT & REGULATORY DISCLAIMER
         </Typography>
         <Typography variant="caption">
-          This system is a proof-of-concept software prototype built for demonstration purposes. It has not undergone prospective clinical trials, medical device certification, or FDA clearance. Risk band cutoffs (High: &gt;55%, Medium: 30-55%, Low: &lt;30%) are configurable demonstration settings.
+          This system is an AI-assisted clinical decision-support tool. It has not undergone prospective clinical trials, medical device certification, or FDA clearance. Risk band cutoffs (High: &gt;55%, Medium: 30-55%, Low: &lt;30%) are configurable demonstration settings.
         </Typography>
       </Alert>
 

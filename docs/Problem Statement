@@ -1,0 +1,43 @@
+AI Hospital Readmission Risk & Care Coordination Assistant
+Problem Statement
+Hospitals lose significant time and money when patients are readmitted within 30 days of discharge. Clinical teams rely on manual reviews and fragmented records to decide who needs follow-up care, so high-risk patients are often identified too late. Avoidable readmissions raise costs, reduce bed availability, and worsen patient outcomes.
+
+Challenge
+Build an AI assistant that predicts each patient's readmission risk before discharge, explains the main risk drivers, recommends targeted interventions (follow-up call, medication review, home visit), and helps care coordinators prioritize and track those actions. Clinicians must review every high-risk flag and intervention plan.
+
+Expected Capabilities
+•
+Patient data ingestion (demographics, diagnoses, length of stay, prior admissions, medications)
+•
+Readmission risk score with explainable drivers
+•
+Risk-based, prioritized worklist for care coordinators
+•
+Intervention recommendations based on risk drivers
+•
+Post-discharge follow-up tracking
+•
+Plain-language discharge summary and instructions for the patient
+•
+Dashboard of readmission trends by department
+•
+Clinician-in-the-loop review
+Minimum Scope -must work in the demo
+1.
+Train or apply a simple model on a public dataset and score patients
+2.
+Explain the top risk drivers for each patient
+3.
+Prioritized worklist with suggested interventions
+4.
+Clinician review and follow-up tracking screen
+Bonus -optional
+•
+Patient-friendly discharge instructions in a regional language
+•
+Automated follow-up reminder messages
+•
+Bed-capacity impact estimate
+Suggested Data
+The UCI "Diabetes 130-US Hospitals" readmission dataset or a similar public dataset, plus a small synthetic intervention table.
+
