@@ -107,20 +107,43 @@ export default function ReviewQueueView() {
   };
 
   return (
-    <Box sx={{ p: 3 }}>
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
+    <Box sx={{ p: { xs: 2, md: 3.5 }, maxWidth: 1440, mx: 'auto' }}>
+      {/* Healthray Style Review Queue Header */}
+      <Box
+        sx={{
+          bgcolor: '#FFFFFF',
+          p: { xs: 2.5, md: 3 },
+          borderRadius: 3.5,
+          border: '1px solid #E2E8F0',
+          boxShadow: '0 4px 20px -2px rgba(15, 23, 42, 0.04)',
+          mb: 3.5,
+          display: 'flex',
+          flexDirection: { xs: 'column', md: 'row' },
+          justifyContent: 'space-between',
+          alignItems: { xs: 'flex-start', md: 'center' },
+          gap: 2,
+        }}
+      >
         <Box>
-          <Typography variant="h5" sx={{ fontWeight: 700, color: '#0F172A' }}>
-            Clinician Review Queue
-          </Typography>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 0.5 }}>
+            <Typography variant="h5" sx={{ fontWeight: 800, color: '#0F172A', letterSpacing: '-0.02em' }}>
+              Clinician Review & Decision Gateway
+            </Typography>
+            <Chip
+              label={`${encounters.length} Pending Cases`}
+              size="small"
+              sx={{ fontWeight: 800, fontSize: '0.7rem', bgcolor: '#FEE2E2', color: '#DC2626', border: '1px solid #FECACA' }}
+            />
+          </Box>
           <Typography variant="body2" sx={{ color: '#64748B' }}>
-            High & Medium risk encounters awaiting attending physician evaluation (PRD Section 5.7 REV-01 to REV-06)
+            High & Medium risk encounters requiring attending physician evaluation and task authorization
           </Typography>
         </Box>
+
         <Chip
           label={isClinician ? `Authorized Clinician: ${currentUser.fullName}` : `Read-Only: ${currentUser.role}`}
           color={isClinician ? 'primary' : 'default'}
-          sx={{ fontWeight: 600 }}
+          sx={{ fontWeight: 700, borderRadius: 2 }}
         />
       </Box>
 

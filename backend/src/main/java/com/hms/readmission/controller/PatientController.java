@@ -19,6 +19,8 @@ public class PatientController {
 
     private final PatientService patientService;
     private final CsvIngestionService csvIngestionService;
+    private final com.hms.readmission.service.DischargeService dischargeService;
+    private final com.hms.readmission.repository.UserRepository userRepository;
 
     @GetMapping
     public ResponseEntity<List<PatientEncounterDTO>> getAllPatients() {
@@ -35,10 +37,22 @@ public class PatientController {
         return ResponseEntity.ok(patientService.getRecommendationsForEncounter(encounterId));
     }
 
+    @GetMapping("/{encounterId}/discharge-summary")
+    public ResponseEntity<com.hms.readmission.dto.DischargeSummaryDTO> getDischargeSummary(@PathVariable Long encounterId) {
+        return ResponseEntity.ok(dischargeService.getDischargeSummary(encounterId));
+    }
+
     @PostMapping("/import")
     public ResponseEntity<ImportSummaryDTO> importPatients(
             @RequestParam("file") MultipartFile file,
             @RequestParam(value = "username", required = false) String username) {
+        if (username != null && !username.trim().isEmpty()) {
+            userRepository.findByUsername(username).ifPresent(user -> {
+                if (!"ADMIN".equalsIgnoreCase(user.getRole())) {
+                    throw new SecurityException("Unauthorized: Only administrators are authorized to perform batch patient encounter data ingestion.");
+                }
+            });
+        }
         return ResponseEntity.ok(csvIngestionService.importCsv(file, username));
     }
 }

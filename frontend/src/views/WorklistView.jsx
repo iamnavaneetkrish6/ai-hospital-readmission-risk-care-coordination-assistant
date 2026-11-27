@@ -4,21 +4,36 @@ import {
   TableContainer, TableHead, TableRow, Button, Chip,
   Dialog, DialogTitle, DialogContent, DialogActions,
   TextField, Select, MenuItem, FormControl, InputLabel,
-  LinearProgress, Alert, ButtonGroup, Divider
+  LinearProgress, Alert, ButtonGroup, Divider, Grid,
+  CircularProgress, Paper, Avatar
 } from '@mui/material';
 import PhoneIcon from '@mui/icons-material/Phone';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import ScheduleIcon from '@mui/icons-material/Schedule';
 import WarningIcon from '@mui/icons-material/Warning';
 import HistoryIcon from '@mui/icons-material/History';
-import { worklistApi, followupsApi } from '../services/api';
+import SendIcon from '@mui/icons-material/Send';
+import DescriptionIcon from '@mui/icons-material/Description';
+import SmsIcon from '@mui/icons-material/Sms';
+import WhatsAppIcon from '@mui/icons-material/WhatsApp';
+import { worklistApi, followupsApi, patientsApi } from '../services/api';
 import { useAuth } from '../context/AuthContext';
+import DischargeModal from '../components/DischargeModal';
 
 export default function WorklistView() {
   const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [filterStatus, setFilterStatus] = useState('ALL');
   const [selectedTask, setSelectedTask] = useState(null);
+
+  // Discharge modal state
+  const [dischargeData, setDischargeData] = useState(null);
+  const [dischargeOpen, setDischargeOpen] = useState(false);
+
+  // Automated reminder state
+  const [reminderOpen, setReminderOpen] = useState(false);
+  const [reminderResult, setReminderResult] = useState(null);
+  const [triggeringReminders, setTriggeringReminders] = useState(false);
 
   // Follow-up dialog fields
   const [contactChannel, setContactChannel] = useState('PHONE');
@@ -39,6 +54,32 @@ export default function WorklistView() {
       console.error(e);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleOpenDischarge = async (encounterId) => {
+    try {
+      const data = await patientsApi.getDischargeSummary(encounterId);
+      setDischargeData(data);
+      setDischargeOpen(true);
+    } catch (e) {
+      console.error(e);
+      alert('Could not fetch discharge summary: ' + e.message);
+    }
+  };
+
+  const handleTriggerReminders = async () => {
+    setTriggeringReminders(true);
+    try {
+      const res = await worklistApi.triggerReminders();
+      setReminderResult(res);
+      setReminderOpen(true);
+      loadTasks();
+    } catch (e) {
+      console.error(e);
+      alert('Failed to trigger reminders: ' + e.message);
+    } finally {
+      setTriggeringReminders(false);
     }
   };
 
@@ -92,28 +133,91 @@ export default function WorklistView() {
   };
 
   return (
-    <Box sx={{ p: 3 }}>
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
+    <Box sx={{ p: { xs: 2, md: 3.5 }, maxWidth: 1440, mx: 'auto' }}>
+      {/* Healthray Style Worklist Header */}
+      <Box
+        sx={{
+          bgcolor: '#FFFFFF',
+          p: { xs: 2.5, md: 3 },
+          borderRadius: 3.5,
+          border: '1px solid #E2E8F0',
+          boxShadow: '0 4px 20px -2px rgba(15, 23, 42, 0.04)',
+          mb: 3.5,
+          display: 'flex',
+          flexDirection: { xs: 'column', md: 'row' },
+          justifyContent: 'space-between',
+          alignItems: { xs: 'flex-start', md: 'center' },
+          gap: 2,
+        }}
+      >
         <Box>
-          <Typography variant="h5" sx={{ fontWeight: 700, color: '#0F172A' }}>
-            Care Coordinator Worklist
-          </Typography>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 0.5 }}>
+            <Typography variant="h5" sx={{ fontWeight: 800, color: '#0F172A', letterSpacing: '-0.02em' }}>
+              Care Coordinator Worklist
+            </Typography>
+            <Chip
+              label={`${tasks.length} Assigned Tasks`}
+              size="small"
+              sx={{ fontWeight: 800, fontSize: '0.7rem', bgcolor: 'rgba(2, 132, 199, 0.1)', color: '#0284C7' }}
+            />
+          </Box>
           <Typography variant="body2" sx={{ color: '#64748B' }}>
-            Prioritized tasks generated from clinician-approved recommendations (PRD Section 5.6 & 5.8)
+            Actionable post-discharge transition outreach authorized by attending clinicians
           </Typography>
         </Box>
 
-        <ButtonGroup size="small" variant="outlined">
-          {['ALL', 'PENDING', 'IN_PROGRESS', 'COMPLETED'].map((s) => (
-            <Button
-              key={s}
-              variant={filterStatus === s ? 'contained' : 'outlined'}
-              onClick={() => setFilterStatus(s)}
-            >
-              {s.replace('_', ' ')}
-            </Button>
-          ))}
-        </ButtonGroup>
+        <Box sx={{ display: 'flex', gap: 1.5, alignItems: 'center', flexWrap: 'wrap' }}>
+          <Button
+            variant="contained"
+            color="success"
+            startIcon={triggeringReminders ? <CircularProgress size={16} color="inherit" /> : <SendIcon />}
+            onClick={handleTriggerReminders}
+            disabled={triggeringReminders}
+            sx={{
+              fontWeight: 700,
+              borderRadius: 2.5,
+              background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
+              boxShadow: '0 4px 12px rgba(16, 185, 129, 0.2)',
+            }}
+          >
+            {triggeringReminders ? 'Dispatching...' : 'Trigger Reminders (SMS/WhatsApp)'}
+          </Button>
+
+          <Paper
+            elevation={0}
+            sx={{
+              p: 0.5,
+              borderRadius: 2.5,
+              border: '1px solid #E2E8F0',
+              bgcolor: '#F8FAFC',
+              display: 'flex',
+              gap: 0.5,
+            }}
+          >
+            {['ALL', 'PENDING', 'IN_PROGRESS', 'COMPLETED'].map((s) => (
+              <Button
+                key={s}
+                size="small"
+                onClick={() => setFilterStatus(s)}
+                sx={{
+                  borderRadius: 2,
+                  py: 0.6,
+                  px: 1.5,
+                  fontSize: '0.78rem',
+                  fontWeight: 700,
+                  bgcolor: filterStatus === s ? '#FFFFFF' : 'transparent',
+                  color: filterStatus === s ? '#0284C7' : '#64748B',
+                  boxShadow: filterStatus === s ? '0 1px 3px rgba(0,0,0,0.06)' : 'none',
+                  '&:hover': {
+                    bgcolor: filterStatus === s ? '#FFFFFF' : '#F1F5F9',
+                  },
+                }}
+              >
+                {s.replace('_', ' ')}
+              </Button>
+            ))}
+          </Paper>
+        </Box>
       </Box>
 
       {alertMsg && (
@@ -149,35 +253,56 @@ export default function WorklistView() {
             </TableHead>
             <TableBody>
               {tasks.map((task) => (
-                <TableRow key={task.taskId} hover>
+                <TableRow key={task.taskId} hover sx={{ '&:hover': { bgcolor: '#F8FAFC' } }}>
                   <TableCell>
                     <Chip
                       label={task.priority}
                       size="small"
-                      color={task.priority === 'HIGH' ? 'error' : 'default'}
-                      sx={{ fontWeight: 700, fontSize: '0.72rem' }}
+                      sx={{
+                        fontWeight: 800,
+                        fontSize: '0.72rem',
+                        bgcolor: task.priority === 'HIGH' ? '#FEE2E2' : '#F1F5F9',
+                        color: task.priority === 'HIGH' ? '#DC2626' : '#64748B',
+                        border: task.priority === 'HIGH' ? '1px solid #FECACA' : '1px solid #E2E8F0',
+                      }}
                     />
                   </TableCell>
                   <TableCell>
-                    <Typography variant="body2" sx={{ fontWeight: 600 }}>
-                      Patient #{task.patientNbr}
-                    </Typography>
-                    <Typography variant="caption" sx={{ color: '#64748B', display: 'block' }}>
-                      {task.patientGender}, {task.patientAge}
-                    </Typography>
-                    <Typography variant="caption" sx={{ color: '#00796B', fontWeight: 600 }}>
-                      Phone: {task.contactPhone || 'N/A'}
-                    </Typography>
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+                      <Avatar
+                        sx={{
+                          bgcolor: 'rgba(2, 132, 199, 0.1)',
+                          color: '#0284C7',
+                          width: 38,
+                          height: 38,
+                          fontSize: '0.8rem',
+                          fontWeight: 700,
+                        }}
+                      >
+                        P{task.patientNbr?.slice(-2) || '01'}
+                      </Avatar>
+                      <Box>
+                        <Typography variant="body2" sx={{ fontWeight: 700, color: '#0F172A' }}>
+                          Patient #{task.patientNbr}
+                        </Typography>
+                        <Typography variant="caption" sx={{ color: '#64748B', display: 'block' }}>
+                          {task.patientGender}, {task.patientAge}
+                        </Typography>
+                        <Typography variant="caption" sx={{ color: '#0284C7', fontWeight: 600 }}>
+                          {task.contactPhone || 'Phone unavailable'}
+                        </Typography>
+                      </Box>
+                    </Box>
                   </TableCell>
                   <TableCell sx={{ maxWidth: 320 }}>
-                    <Typography variant="body2" sx={{ fontWeight: 600, color: '#0F172A' }}>
+                    <Typography variant="body2" sx={{ fontWeight: 700, color: '#0F172A' }}>
                       {task.title}
                     </Typography>
-                    <Typography variant="caption" sx={{ color: '#64748B', display: 'block', mt: 0.5 }}>
+                    <Typography variant="caption" sx={{ color: '#64748B', display: 'block', mt: 0.5, lineHeight: 1.4 }}>
                       {task.description}
                     </Typography>
-                    <Typography variant="caption" sx={{ color: '#475569', fontStyle: 'italic', display: 'block', mt: 0.3 }}>
-                      Approved by {task.reviewerName}
+                    <Typography variant="caption" sx={{ color: '#0F766E', fontWeight: 600, display: 'block', mt: 0.4 }}>
+                      ✓ Authorized by {task.reviewerName}
                     </Typography>
                   </TableCell>
                   <TableCell>
@@ -198,12 +323,12 @@ export default function WorklistView() {
                         />
                       )}
                     </Box>
-                    <Typography variant="caption" sx={{ color: '#64748B' }}>
-                      Due: {task.dueDate || 'Standard'}
+                    <Typography variant="caption" sx={{ color: '#64748B', display: 'block' }}>
+                      Due: <strong>{task.dueDate || 'Standard'}</strong>
                     </Typography>
                   </TableCell>
                   <TableCell>
-                    <Typography variant="body2" sx={{ fontSize: '0.85rem' }}>
+                    <Typography variant="body2" sx={{ fontSize: '0.82rem', fontWeight: 600, color: '#334155' }}>
                       {task.lastContactOutcome.replace(/_/g, ' ')}
                     </Typography>
                     <Typography variant="caption" sx={{ color: '#94A3B8' }}>
@@ -211,14 +336,37 @@ export default function WorklistView() {
                     </Typography>
                   </TableCell>
                   <TableCell align="right">
-                    <Button
-                      variant="outlined"
-                      size="small"
-                      startIcon={<PhoneIcon />}
-                      onClick={() => openFollowupDialog(task)}
-                    >
-                      Log Contact
-                    </Button>
+                    <Box sx={{ display: 'flex', gap: 1, justifyContent: 'flex-end' }}>
+                      <Button
+                        variant="outlined"
+                        size="small"
+                        startIcon={<DescriptionIcon />}
+                        onClick={() => handleOpenDischarge(task.encounterId)}
+                        sx={{
+                          textTransform: 'none',
+                          fontWeight: 700,
+                          borderRadius: 2,
+                          borderColor: '#CBD5E1',
+                          color: '#475569',
+                          '&:hover': { borderColor: '#0284C7', color: '#0284C7' },
+                        }}
+                      >
+                        Discharge (EN/తెలుగు)
+                      </Button>
+                      <Button
+                        variant="contained"
+                        size="small"
+                        startIcon={<PhoneIcon />}
+                        onClick={() => openFollowupDialog(task)}
+                        sx={{
+                          textTransform: 'none',
+                          fontWeight: 700,
+                          borderRadius: 2,
+                        }}
+                      >
+                        Log Contact
+                      </Button>
+                    </Box>
                   </TableCell>
                 </TableRow>
               ))}
@@ -348,6 +496,107 @@ export default function WorklistView() {
           </Button>
         </DialogActions>
       </Dialog>
+
+      {/* Automated Reminders Dispatch Results Dialog */}
+      <Dialog
+        open={reminderOpen}
+        onClose={() => setReminderOpen(false)}
+        maxWidth="md"
+        fullWidth
+      >
+        <DialogTitle sx={{ fontWeight: 700, display: 'flex', alignItems: 'center', gap: 1.5 }}>
+          <SmsIcon color="primary" />
+          Automated Follow-up Reminder Dispatch Engine
+        </DialogTitle>
+        <DialogContent dividers>
+          {reminderResult ? (
+            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+              <Alert severity="success">
+                {reminderResult.message || `Successfully dispatched ${reminderResult.totalRemindersDispatched ?? reminderResult.dispatchedCount ?? 0} reminders across SMS and WhatsApp.`}
+              </Alert>
+
+              <Box sx={{ display: 'flex', gap: 2, alignItems: 'center', bgcolor: '#F8FAFC', p: 2, borderRadius: 2 }}>
+                <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                  Active Channels:
+                </Typography>
+                <Chip
+                  label="SMS (Simulated Gateway)"
+                  color="info"
+                  size="small"
+                  sx={{ fontWeight: 700 }}
+                />
+                <Chip
+                  label="WhatsApp Business"
+                  color="success"
+                  size="small"
+                  sx={{ fontWeight: 700 }}
+                />
+                <Typography variant="body2" sx={{ ml: 'auto', color: '#64748B' }}>
+                  Total Sent: <strong>{reminderResult.totalRemindersDispatched ?? reminderResult.dispatchedCount ?? 0}</strong>
+                </Typography>
+              </Box>
+
+              <TableContainer component={Card} variant="outlined">
+                <Table size="small">
+                  <TableHead sx={{ bgcolor: '#F1F5F9' }}>
+                    <TableRow>
+                      <TableCell sx={{ fontWeight: 700 }}>Patient</TableCell>
+                      <TableCell sx={{ fontWeight: 700 }}>Recipient Phone</TableCell>
+                      <TableCell sx={{ fontWeight: 700 }}>Channel</TableCell>
+                      <TableCell sx={{ fontWeight: 700 }}>Message Content</TableCell>
+                      <TableCell sx={{ fontWeight: 700 }}>Status</TableCell>
+                    </TableRow>
+                  </TableHead>
+                  <TableBody>
+                    {(reminderResult.reminders || reminderResult.messages || []).map((msg, idx) => (
+                      <TableRow key={idx} hover>
+                        <TableCell sx={{ fontWeight: 600 }}>#{msg.patientNbr}</TableCell>
+                        <TableCell sx={{ fontFamily: 'monospace' }}>{msg.contactPhone || msg.patientPhone}</TableCell>
+                        <TableCell>
+                          <Chip
+                            label={msg.channel || 'SMS'}
+                            size="small"
+                            color={msg.channel?.includes('WHATSAPP') ? 'success' : 'info'}
+                            sx={{ fontWeight: 700, fontSize: '0.7rem' }}
+                          />
+                        </TableCell>
+                        <TableCell sx={{ fontSize: '0.8rem', maxWidth: 350 }}>
+                          {msg.messageText}
+                        </TableCell>
+                        <TableCell>
+                          <Chip
+                            label={msg.status}
+                            size="small"
+                            color="success"
+                            sx={{ fontWeight: 700, fontSize: '0.68rem' }}
+                          />
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </TableContainer>
+              <Typography variant="caption" sx={{ color: '#64748B' }}>
+                Note: Dispatched care tasks have been automatically logged to follow-up history and set to IN_PROGRESS.
+              </Typography>
+            </Box>
+          ) : (
+            <LinearProgress />
+          )}
+        </DialogContent>
+        <DialogActions sx={{ p: 2 }}>
+          <Button onClick={() => setReminderOpen(false)} variant="contained">
+            Close
+          </Button>
+        </DialogActions>
+      </Dialog>
+
+      {/* Discharge Summary Modal (Telugu / English) */}
+      <DischargeModal
+        open={dischargeOpen}
+        onClose={() => setDischargeOpen(false)}
+        data={dischargeData}
+      />
     </Box>
   );
 }

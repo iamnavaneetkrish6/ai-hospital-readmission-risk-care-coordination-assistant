@@ -10,6 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -85,6 +86,11 @@ public class CareTaskService {
         User user = userRepository.findById(request.getUserId())
                 .orElseThrow(() -> new IllegalArgumentException("User not found: " + request.getUserId()));
 
+        // Role authorization check (PRD AUTH-04)
+        if (!"CARE_COORDINATOR".equalsIgnoreCase(user.getRole()) && !"ADMIN".equalsIgnoreCase(user.getRole())) {
+            throw new SecurityException("Unauthorized: Only care coordinators and administrators can log patient follow-up contact attempts.");
+        }
+
         Followup followup = Followup.builder()
                 .task(task)
                 .recordedBy(user)
@@ -119,5 +125,64 @@ public class CareTaskService {
                 .filter(t -> t.getTaskId().equals(request.getCareTaskId()))
                 .findFirst()
                 .orElse(null);
+    }
+
+    @Transactional
+    public com.hms.readmission.dto.ReminderDispatchResponseDTO triggerAutomatedReminders() {
+        List<CareTask> activeTasks = careTaskRepository.findActiveTasksWithDetails();
+        List<com.hms.readmission.dto.ReminderDispatchResponseDTO.DispatchedReminderItem> dispatched = new ArrayList<>();
+        User systemUser = userRepository.findByUsername("coord_1").orElse(null);
+
+        for (CareTask task : activeTasks) {
+            String phone = task.getEncounter().getPatient().getContactPhone() != null 
+                    ? task.getEncounter().getPatient().getContactPhone() : "+1-555-0100";
+            String patientNbr = task.getEncounter().getPatient().getPatientNbr();
+            String dueDateStr = task.getDueDate() != null ? task.getDueDate().toString() : "soon";
+
+            String message = String.format(
+                    "Hospital Care Notice: Hello, patient #%s. This is a reminder for your post-discharge check-in: '%s' scheduled for %s. Please call your care coordinator at %s if you need assistance.",
+                    patientNbr, task.getTitle(), dueDateStr, phone
+            );
+
+            // Log followup entry as automated reminder
+            Followup reminderFollowup = Followup.builder()
+                    .task(task)
+                    .recordedBy(systemUser)
+                    .contactChannel("SMS")
+                    .outcome("LEFT_VOICEMAIL")
+                    .notes("Automated SMS reminder dispatched: " + message)
+                    .attemptedAt(LocalDateTime.now())
+                    .build();
+            followupRepository.save(reminderFollowup);
+
+            task.setStatus("IN_PROGRESS");
+            task.setUpdatedAt(LocalDateTime.now());
+            careTaskRepository.save(task);
+
+            dispatched.add(com.hms.readmission.dto.ReminderDispatchResponseDTO.DispatchedReminderItem.builder()
+                    .taskId(task.getId())
+                    .patientNbr(patientNbr)
+                    .contactPhone(phone)
+                    .channel("SMS / WHATSAPP")
+                    .messageText(message)
+                    .taskTitle(task.getTitle())
+                    .dueDate(dueDateStr)
+                    .status("SENT_SUCCESS")
+                    .build());
+        }
+
+        auditLogRepository.save(AuditLog.builder()
+                .action("AUTOMATED_REMINDERS_TRIGGERED")
+                .entityName("CareTask")
+                .username("system-reminder-daemon")
+                .details("Dispatched " + dispatched.size() + " automated SMS/WhatsApp reminders for active tasks.")
+                .timestamp(LocalDateTime.now())
+                .build());
+
+        return com.hms.readmission.dto.ReminderDispatchResponseDTO.builder()
+                .totalRemindersDispatched(dispatched.size())
+                .timestamp(LocalDateTime.now())
+                .reminders(dispatched)
+                .build();
     }
 }

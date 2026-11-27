@@ -10,15 +10,21 @@ import MedicalServicesIcon from '@mui/icons-material/MedicalServices';
 import AssignmentTurnedInIcon from '@mui/icons-material/AssignmentTurnedIn';
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
+import DescriptionIcon from '@mui/icons-material/Description';
 import { useParams, useNavigate } from 'react-router-dom';
 import { patientsApi } from '../services/api';
 import RiskBadge from '../components/RiskBadge';
+import DischargeModal from '../components/DischargeModal';
+import { useAuth } from '../context/AuthContext';
 
 export default function PatientDetailView() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { isClinician, isAdmin } = useAuth();
   const [patient, setPatient] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [dischargeData, setDischargeData] = useState(null);
+  const [dischargeOpen, setDischargeOpen] = useState(false);
 
   useEffect(() => {
     patientsApi.getDetails(id)
@@ -27,31 +33,80 @@ export default function PatientDetailView() {
       .finally(() => setLoading(false));
   }, [id]);
 
+  const openDischargeModal = async () => {
+    try {
+      const data = await patientsApi.getDischargeSummary(id);
+      setDischargeData(data);
+      setDischargeOpen(true);
+    } catch (e) {
+      console.error(e);
+      alert('Could not load discharge summary: ' + e.message);
+    }
+  };
+
   if (loading) return <LinearProgress />;
   if (!patient) return <Alert severity="error">Encounter not found.</Alert>;
 
   return (
-    <Box sx={{ p: 3 }}>
-      {/* Top bar */}
-      <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 3 }}>
+    <Box sx={{ p: { xs: 2, md: 3.5 }, maxWidth: 1440, mx: 'auto' }}>
+      {/* Healthray Top Patient Header Bar */}
+      <Box
+        sx={{
+          bgcolor: '#FFFFFF',
+          p: { xs: 2.5, md: 3 },
+          borderRadius: 3.5,
+          border: '1px solid #E2E8F0',
+          boxShadow: '0 4px 20px -2px rgba(15, 23, 42, 0.04)',
+          mb: 3.5,
+          display: 'flex',
+          flexDirection: { xs: 'column', md: 'row' },
+          justifyContent: 'space-between',
+          alignItems: { xs: 'flex-start', md: 'center' },
+          gap: 2,
+        }}
+      >
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+          <Button
+            startIcon={<ArrowBackIcon />}
+            onClick={() => navigate('/patients')}
+            variant="outlined"
+            size="small"
+            sx={{ borderRadius: 2, fontWeight: 700, borderColor: '#CBD5E1', color: '#475569' }}
+          >
+            Registry
+          </Button>
+          <Box>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+              <Typography variant="h5" sx={{ fontWeight: 800, color: '#0F172A', letterSpacing: '-0.02em' }}>
+                Patient Risk Profile: #{patient.patientNbr}
+              </Typography>
+              <Chip
+                label={patient.isDemo ? 'Synthetic Demo' : 'UCI Dataset'}
+                size="small"
+                sx={{ fontWeight: 700, fontSize: '0.68rem', bgcolor: 'rgba(2, 132, 199, 0.1)', color: '#0284C7' }}
+              />
+            </Box>
+            <Typography variant="caption" sx={{ color: '#64748B' }}>
+              Encounter: <strong>{patient.encounterNbr}</strong> • Department: <strong>{patient.departmentName || 'General Medicine'}</strong>
+            </Typography>
+          </Box>
+        </Box>
+
         <Button
-          startIcon={<ArrowBackIcon />}
-          onClick={() => navigate('/patients')}
-          variant="outlined"
-          size="small"
+          variant="contained"
+          color="primary"
+          size="medium"
+          startIcon={<DescriptionIcon />}
+          onClick={openDischargeModal}
+          sx={{
+            borderRadius: 2.5,
+            fontWeight: 700,
+            background: 'linear-gradient(135deg, #0284C7 0%, #0369A1 100%)',
+            boxShadow: '0 4px 12px rgba(2, 132, 199, 0.25)',
+          }}
         >
-          Back to Registry
+          Discharge Instructions (EN / తెలుగు)
         </Button>
-        <Typography variant="h5" sx={{ fontWeight: 700, color: '#0F172A' }}>
-          Patient Risk Profile: #{patient.patientNbr}
-        </Typography>
-        <Chip
-          label={patient.isDemo ? 'Synthetic Demo Record' : 'De-identified UCI Data'}
-          size="small"
-          color="info"
-          variant="outlined"
-          sx={{ fontWeight: 600 }}
-        />
       </Box>
 
       {/* Grid: Left Summary, Right Risk & Explainability */}
@@ -224,14 +279,20 @@ export default function PatientDetailView() {
                   <Typography variant="body2" sx={{ color: '#B78103', fontWeight: 600 }}>
                     This encounter is currently unreviewed. Suggested care coordination actions have not yet been approved into active tasks.
                   </Typography>
-                  <Button
-                    variant="contained"
-                    size="small"
-                    sx={{ mt: 1.5 }}
-                    onClick={() => navigate('/reviews')}
-                  >
-                    Open in Clinician Review Queue
-                  </Button>
+                  {(isClinician || isAdmin) ? (
+                    <Button
+                      variant="contained"
+                      size="small"
+                      sx={{ mt: 1.5, textTransform: 'none', fontWeight: 600 }}
+                      onClick={() => navigate('/reviews')}
+                    >
+                      Open in Clinician Review Queue
+                    </Button>
+                  ) : (
+                    <Typography variant="caption" sx={{ display: 'block', mt: 1, color: '#64748B', fontStyle: 'italic' }}>
+                      Clinical approval must be performed by an authorized clinician before coordination tasks can be dispatched to your worklist.
+                    </Typography>
+                  )}
                 </Box>
               ) : (
                 <Typography variant="body2" sx={{ color: '#475569', mt: 1 }}>
@@ -242,6 +303,13 @@ export default function PatientDetailView() {
           </Card>
         </Grid>
       </Grid>
+
+      {/* Discharge Summary Modal with Telugu localization */}
+      <DischargeModal
+        open={dischargeOpen}
+        onClose={() => setDischargeOpen(false)}
+        data={dischargeData}
+      />
     </Box>
   );
 }

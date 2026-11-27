@@ -12,10 +12,12 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Component
 @RequiredArgsConstructor
 @Slf4j
+@org.springframework.transaction.annotation.Transactional
 public class DataLoader implements CommandLineRunner {
 
     private final UserRepository userRepository;
@@ -139,9 +141,30 @@ public class DataLoader implements CommandLineRunner {
                             .updatedAt(LocalDateTime.now().minusHours(4))
                             .build();
                     careTaskRepository.save(task2);
-
-                    log.info("Seeded initial clinician review and active care coordination tasks.");
                 }
+            }
+        }
+
+        // Distribute encounters clinically across departments for realistic trends
+        List<Department> allDepts = departmentRepository.findAll();
+        if (allDepts.size() >= 4) {
+            List<Encounter> encs = encounterRepository.findAll();
+            for (int i = 0; i < encs.size(); i++) {
+                Encounter enc = encs.get(i);
+                Department targetDept;
+                String diag = enc.getPrimaryDiagnosisGroup();
+                String age = enc.getPatient() != null ? enc.getPatient().getAgeBracket() : "";
+                if ("Circulatory".equalsIgnoreCase(diag)) {
+                    targetDept = allDepts.stream().filter(d -> "CARD".equals(d.getCode())).findFirst().orElse(allDepts.get(0));
+                } else if ("Diabetes".equalsIgnoreCase(diag)) {
+                    targetDept = allDepts.stream().filter(d -> "ENDO".equals(d.getCode())).findFirst().orElse(allDepts.get(1));
+                } else if (age != null && (age.contains("80") || age.contains("90"))) {
+                    targetDept = allDepts.stream().filter(d -> "GERI".equals(d.getCode())).findFirst().orElse(allDepts.get(3));
+                } else {
+                    targetDept = allDepts.stream().filter(d -> "GIM".equals(d.getCode())).findFirst().orElse(allDepts.get(2));
+                }
+                enc.setDepartment(targetDept);
+                encounterRepository.save(enc);
             }
         }
     }

@@ -1,6 +1,7 @@
 c:\Users\Administrator\Documents\AI - HMS\ai-hospital-readmission-risk-care-coordination-assistant\backend\src\main\java\com\hms\readmission\Application.java
 c:\Users\Administrator\Documents\AI - HMS\ai-hospital-readmission-risk-care-coordination-assistant\backend\src\main\java\com\hms\readmission\config\CorsConfig.java
 c:\Users\Administrator\Documents\AI - HMS\ai-hospital-readmission-risk-care-coordination-assistant\backend\src\main\java\com\hms\readmission\config\DataLoader.java
+c:\Users\Administrator\Documents\AI - HMS\ai-hospital-readmission-risk-care-coordination-assistant\backend\src\main\java\com\hms\readmission\config\GlobalExceptionHandler.java
 c:\Users\Administrator\Documents\AI - HMS\ai-hospital-readmission-risk-care-coordination-assistant\backend\src\main\java\com\hms\readmission\controller\AuthController.java
 c:\Users\Administrator\Documents\AI - HMS\ai-hospital-readmission-risk-care-coordination-assistant\backend\src\main\java\com\hms\readmission\controller\DashboardController.java
 c:\Users\Administrator\Documents\AI - HMS\ai-hospital-readmission-risk-care-coordination-assistant\backend\src\main\java\com\hms\readmission\controller\FollowupController.java
@@ -11,6 +12,7 @@ c:\Users\Administrator\Documents\AI - HMS\ai-hospital-readmission-risk-care-coor
 c:\Users\Administrator\Documents\AI - HMS\ai-hospital-readmission-risk-care-coordination-assistant\backend\src\main\java\com\hms\readmission\dto\CareTaskDTO.java
 c:\Users\Administrator\Documents\AI - HMS\ai-hospital-readmission-risk-care-coordination-assistant\backend\src\main\java\com\hms\readmission\dto\ClinicianReviewRequest.java
 c:\Users\Administrator\Documents\AI - HMS\ai-hospital-readmission-risk-care-coordination-assistant\backend\src\main\java\com\hms\readmission\dto\DashboardSummaryDTO.java
+c:\Users\Administrator\Documents\AI - HMS\ai-hospital-readmission-risk-care-coordination-assistant\backend\src\main\java\com\hms\readmission\dto\DischargeSummaryDTO.java
 c:\Users\Administrator\Documents\AI - HMS\ai-hospital-readmission-risk-care-coordination-assistant\backend\src\main\java\com\hms\readmission\dto\FollowupRequest.java
 c:\Users\Administrator\Documents\AI - HMS\ai-hospital-readmission-risk-care-coordination-assistant\backend\src\main\java\com\hms\readmission\dto\ImportSummaryDTO.java
 c:\Users\Administrator\Documents\AI - HMS\ai-hospital-readmission-risk-care-coordination-assistant\backend\src\main\java\com\hms\readmission\dto\LoginRequest.java
@@ -18,6 +20,7 @@ c:\Users\Administrator\Documents\AI - HMS\ai-hospital-readmission-risk-care-coor
 c:\Users\Administrator\Documents\AI - HMS\ai-hospital-readmission-risk-care-coordination-assistant\backend\src\main\java\com\hms\readmission\dto\MlPredictRequest.java
 c:\Users\Administrator\Documents\AI - HMS\ai-hospital-readmission-risk-care-coordination-assistant\backend\src\main\java\com\hms\readmission\dto\MlPredictResponse.java
 c:\Users\Administrator\Documents\AI - HMS\ai-hospital-readmission-risk-care-coordination-assistant\backend\src\main\java\com\hms\readmission\dto\PatientEncounterDTO.java
+c:\Users\Administrator\Documents\AI - HMS\ai-hospital-readmission-risk-care-coordination-assistant\backend\src\main\java\com\hms\readmission\dto\ReminderDispatchResponseDTO.java
 c:\Users\Administrator\Documents\AI - HMS\ai-hospital-readmission-risk-care-coordination-assistant\backend\src\main\java\com\hms\readmission\dto\RiskFactorDTO.java
 c:\Users\Administrator\Documents\AI - HMS\ai-hospital-readmission-risk-care-coordination-assistant\backend\src\main\java\com\hms\readmission\entity\AuditLog.java
 c:\Users\Administrator\Documents\AI - HMS\ai-hospital-readmission-risk-care-coordination-assistant\backend\src\main\java\com\hms\readmission\entity\CareTask.java
@@ -42,6 +45,7 @@ c:\Users\Administrator\Documents\AI - HMS\ai-hospital-readmission-risk-care-coor
 c:\Users\Administrator\Documents\AI - HMS\ai-hospital-readmission-risk-care-coordination-assistant\backend\src\main\java\com\hms\readmission\service\CareTaskService.java
 c:\Users\Administrator\Documents\AI - HMS\ai-hospital-readmission-risk-care-coordination-assistant\backend\src\main\java\com\hms\readmission\service\CsvIngestionService.java
 c:\Users\Administrator\Documents\AI - HMS\ai-hospital-readmission-risk-care-coordination-assistant\backend\src\main\java\com\hms\readmission\service\DashboardService.java
+c:\Users\Administrator\Documents\AI - HMS\ai-hospital-readmission-risk-care-coordination-assistant\backend\src\main\java\com\hms\readmission\service\DischargeService.java
 c:\Users\Administrator\Documents\AI - HMS\ai-hospital-readmission-risk-care-coordination-assistant\backend\src\main\java\com\hms\readmission\service\MlInferenceClient.java
 c:\Users\Administrator\Documents\AI - HMS\ai-hospital-readmission-risk-care-coordination-assistant\backend\src\main\java\com\hms\readmission\service\PatientService.java
 c:\Users\Administrator\Documents\AI - HMS\ai-hospital-readmission-risk-care-coordination-assistant\backend\src\main\java\com\hms\readmission\service\RecommendationEngine.java

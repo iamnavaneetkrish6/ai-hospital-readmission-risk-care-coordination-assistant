@@ -27,4 +27,9 @@ public class WorklistController {
     public ResponseEntity<List<CareTaskDTO>> getTasks(@RequestParam(value = "status", required = false) String status) {
         return ResponseEntity.ok(careTaskService.getWorklistTasks(status));
     }
+
+    @PostMapping("/trigger-reminders")
+    public ResponseEntity<com.hms.readmission.dto.ReminderDispatchResponseDTO> triggerReminders() {
+        return ResponseEntity.ok(careTaskService.triggerAutomatedReminders());
+    }
 }
